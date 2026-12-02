@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taiwan 5D4N — Minimal Travel Guide</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet Interactive Map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <!-- Google Fonts: Noto Sans Thai + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1C1917',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Hide horizontal scrollbar on tab strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gentle fade transition */
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Minimalist Leaflet Popup */
+    .leaflet-popup-content-wrapper {
+      border-radius: 16px !important;
+      padding: 2px !important;
+      border: 1px solid #e7e5e4;
+      box-shadow: 0 14px 28px -8px rgba(28, 25, 23, 0.14) !important;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif !important;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px !important;
+      min-width: 210px;
+    }
+    .leaflet-popup-tip {
+      box-shadow: none !important;
+    }
+    .leaflet-control-attribution {
+      font-size: 9px !important;
+      background: rgba(255, 255, 255, 0.75) !important;
+    }
+    /* Ensure Google Maps buttons inside Leaflet popups always keep crisp white text */
+    .leaflet-container a.nav-btn-white {
+      color: #ffffff !important;
+      text-decoration: none !important;
+    }
+
+    /* Custom Numbered Pin */
+    .map-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .map-pin:hover {
+      transform: scale(1.14);
+    }
+    .map-pin-active {
+      transform: scale(1.24);
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9), 0 8px 18px rgba(28, 25, 23, 0.28);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink min-h-screen antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ==================== CLEAN HEADER ==================== -->
+  <header class="bg-white border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide uppercase text-teal-700 bg-teal-50 border border-teal-100 px-3 py-1 rounded-full mb-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+          Taiwan Travel Guide · 5 Days 4 Nights
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+          Taiwan Dream Itinerary
+        </h1>
+        <p class="mt-1 text-sm text-stone-500">
+          ไทเป · เจียอี้ (ม.จงเจิ้ง) · ไทจง · ทะเลสาบสุริยันจันทรา · ตั้นสุ่ย
+        </p>
+      </div>
+
+      <!-- Subtle Day Color Key -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200/70">
+          <span class="w-2 h-2 rounded-full bg-orange-500"></span>Day 1
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>Day 2
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200/70">
+          <span class="w-2 h-2 rounded-full bg-violet-500"></span>Day 3
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200/70">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>Day 4
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-300/80">
+          <span class="w-2 h-2 rounded-full bg-yellow-500"></span>Day 5
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div id="navTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5" role="tablist">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN SPLIT WORKSPACE ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- INTERACTIVE MAP (Top on Mobile, Sticky Right on Desktop) -->
+      <section class="lg:col-span-5 lg:order-2 lg:sticky lg:top-20">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+          <!-- Map Header -->
+          <div class="px-4 py-3.5 border-b border-stone-100 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 id="mapTitle" class="text-sm font-semibold text-stone-900 truncate">
+                แผนที่เส้นทาง
+              </h2>
+              <p id="mapSubtitle" class="text-xs text-stone-500 truncate mt-0.5">
+                คลิกที่หมุดหรือการ์ดเพื่อดูตำแหน่งและนำทาง
+              </p>
+            </div>
+            <button
+              onclick="fitCurrentMapBounds()"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 hover:bg-stone-200/80 text-stone-700 transition"
+              title="ปรับมุมมองให้เห็นทุกหมุด"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+              ดูทั้งหมด
+            </button>
+          </div>
+
+          <!-- Map Canvas -->
+          <div id="tripMap" class="w-full h-[300px] sm:h-[360px] lg:h-[540px] z-10 bg-stone-100"></div>
+
+          <!-- Map Footer -->
+          <div class="px-4 py-2.5 bg-stone-50/70 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+            <span id="mapPinCount" class="font-medium">0 หมุด</span>
+            <span>แตะหมุดเพื่อเปิดนำทาง Google Maps</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ITINERARY CONTENT (Left on Desktop) -->
+      <section id="mainContent" class="lg:col-span-7 lg:order-1 min-w-0">
+        <!-- Rendered by JS -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="mt-12 border-t border-stone-200/70 bg-white py-6 text-center text-xs text-stone-400">
+    <div class="max-w-6xl mx-auto px-4">
+      Taiwan Dream · Private 5 Days 4 Nights Guide (Day 1 – Day 5)
+    </div>
+  </footer>
+
+  <!-- ==================== COPY TOAST ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-lg">
+      <svg class="w-4 h-4 text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastMsg">คัดลอกแล้ว</span>
+    </div>
+  </div>
+
+  <!-- ==================== DATA & APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * Curated Day-of-Week Color System (Orange, Sky, Purple, Red, Yellow)
+     * High contrast with crisp white text on buttons & pins
+     */
+    const THEME = {
+      overview: { hex: '#0F766E', softBg: 'bg-teal-50',   softText: 'text-teal-700',   border: 'border-teal-200',   solid: 'bg-teal-700' },
+      day1:     { hex: '#EA580C', softBg: 'bg-orange-50', softText: 'text-orange-700', border: 'border-orange-200', solid: 'bg-orange-600' },
+      day2:     { hex: '#0284C7', softBg: 'bg-sky-50',    softText: 'text-sky-700',    border: 'border-sky-200',    solid: 'bg-sky-600' },
+      day3:     { hex: '#7C3AED', softBg: 'bg-violet-50', softText: 'text-violet-700', border: 'border-violet-200', solid: 'bg-violet-600' },
+      day4:     { hex: '#DC2626', softBg: 'bg-red-50',    softText: 'text-red-700',    border: 'border-red-200',    solid: 'bg-red-600' },
+      day5:     { hex: '#CA8A04', softBg: 'bg-yellow-50', softText: 'text-yellow-800', border: 'border-yellow-300', solid: 'bg-yellow-600' },
+      f4:       { hex: '#0284C7', softBg: 'bg-sky-50',    softText: 'text-sky-700',    border: 'border-sky-200',    solid: 'bg-sky-600' }
+    };
+
+    /**
+     * Inline SVG Icons (Clean minimalist strokes)
+     */
+    const ICONS = {
+      nav: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
+      pin: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      copy: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      hotel: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>`,
+      clock: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      info: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+      ticket: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`,
+      film: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`,
+      train: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>`
+    };
+
+    /**
+     * Complete Unabridged Trip Data consolidated from all 7 sheets
+     * Strict Privacy: Zero calendar dates, days of week, or years — strictly Day 1 to Day 5.
+     */
+    const TRIP_DATA = {
+      accommodations: [
+        {
+          id: 'hotel_1',
+          night: 'คืนที่ 1 · Day 1',
+          area: 'Daan, Taipei',
+          name: 'Park Taipei Hotel',
+          chinese: '台北美侖大飯店',
+          note: 'ติด MRT สายสีแดง สถานี Daan เดินทางเข้าย่านซินอี้และ Taipei Main Station สะดวกมาก',
+          lat: 25.0329,
+          lng: 121.5435,
+          mapQuery: 'Park Taipei Hotel Daan Taipei'
+        },
+        {
+          id: 'hotel_2',
+          night: 'คืนที่ 2 · Day 2',
+          area: 'Taichung Station',
+          name: 'CityInn Hotel Plus Taichung Station Branch',
+          chinese: '新驛旅店 台中車站店',
+          note: 'อยู่ฝั่งด้านหลังสถานีรถไฟไทจง (ถนน Fuxing) เช้า Day 3 เดินลอดใต้สถานีข้ามมาขึ้นรถบัสสาย 6670 ได้เลย',
+          lat: 24.1353,
+          lng: 120.6881,
+          mapQuery: 'CityInn Hotel Plus Taichung Station Branch'
+        },
+        {
+          id: 'hotel_3',
+          night: 'คืนที่ 3 · Day 3',
+          area: 'Shuishe, Sun Moon Lake',
+          name: 'Shui Sha Lian Hotel',
+          chinese: '水沙連大飯店',
+          note: 'ติดท่าเรือ Shuishe ฝากกระเป๋าและลงเรือล่องทะเลสาบจากหน้าโรงแรมได้ทันที (~5 นาทีจาก Shuishe Visitor Center)',
+          lat: 23.8648,
+          lng: 120.9135,
+          mapQuery: 'Shui Sha Lian Hotel Sun Moon Lake'
+        },
+        {
+          id: 'hotel_4',
+          night: 'คืนที่ 4 · Day 4',
+          area: 'Sanchong, New Taipei',
+          name: 'CHECK inn Select New Taipei Sanchong Waterfront',
+          chinese: '雀客藏居 新北三重水漾',
+          note: 'ใกล้ Airport MRT สถานี Sanchong (A2) เช้า Day 5 นั่งขบวน Commuter ยิงยาวตรงไปสนามบินเถาหยวนได้เลย',
+          lat: 25.0558,
+          lng: 121.4827,
+          mapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront'
+        }
+      ],
+
+      keyTips: [
+        {
+          tag: 'THSR Pass',
+          title: 'ทริครับตั๋วรถไฟความเร็วสูง (Klook) ให้ยืดหยุ่นที่สุด',
+          detail: 'เย็น Day 1 แวะเคาน์เตอร์ HSR Taipei Station ยื่นพาสปอร์ต + ใบยืนยัน Klook รับตั๋วกระดาษเฉพาะ 2 เที่ยวของ Day 2 (ไทเป–เจียอี้, เจียอี้–ไทจง) ไว้ก่อน ยังไม่ต้องรับเที่ยวขากลับ Day 4 เพื่อเก็บสิทธิ์เปลี่ยนรอบออนไลน์ผ่านเว็บ THSR Pass ได้เอง (ก่อนรถออกอย่างน้อย 30 นาที) แล้วค่อยรับตั๋วที่เคาน์เตอร์สถานี THSR ไทจง (หากรับตั๋วกระดาษแล้วเปลี่ยนรอบที่เคาน์เตอร์ฟรี 1 ครั้ง หรือถ้าตกรอบนำตั๋วเดิมขึ้นตู้ Non-Reserved ตู้ 10-12 ขบวนถัดไปได้เลย)'
+        },
+        {
+          tag: 'Cash Only',
+          title: 'จุดที่ควรเตรียมเงินสดไว้ล่วงหน้า',
+          detail: 'ร้านอาเก่ยเจย์โจว (淡水老街文化阿給 เลขที่ 138 ถนนจงเจิ้ง) ที่ตั้นสุ่ยรับเฉพาะเงินสด (เซตเจย์โจว NT$130) รวมถึงร้านอาหารท้องถิ่นโซนถนนเสินหนงหน้า ม.จงเจิ้ง (Day 2), แท็กซี่เจียอี้ (~NT$650-850/เที่ยว เตรียมเงินสดหรือจ่ายผ่านแอป) และสตรีทฟู้ดโซน Ita Thao (Day 3)'
+        },
+        {
+          tag: 'Cutoff Times',
+          title: 'เวลาปิดสำคัญที่ต้องเผื่อเวลา',
+          detail: 'Day 3 (Sun Moon Lake): กระเช้าปิดขายตั๋ว 16:00 น., เรือข้ามฟากหมด ~17:00 น. (แนะนำขึ้นเรือก่อน 16:00 น. เผื่อคิว), ร้านจักรยานปิด ~17:30–18:00 น., ร้านอาหารฝั่ง Shuishe ปิด 19:00–20:00 น. | Day 4 (ตั้นสุ่ย): พระอาทิตย์ตก ~17:20 น.'
+        },
+        {
+          tag: 'Plan B',
+          title: 'แผนสำรองฝากกระเป๋า Day 4',
+          detail: 'หากนั่ง THSR กลับถึง Taipei Main Station หลัง 14:30 น. แนะนำฝากกระเป๋าในล็อกเกอร์สถานี Taipei Main Station แล้วไปตั้นสุ่ยเลย เพื่อให้ไปทันชมพระอาทิตย์ตกริมแม่น้ำตั้นสุ่ย'
+        }
+      ],
+
+      days: [
+        {
+          id: 'day1',
+          label: 'Day 1',
+          route: 'กรุงเทพฯ → ไทเป & ย่านซินอี้',
+          summary: 'บินตรงสู่สนามบินเถาหยวน แลกตั๋ว THSR เข้าที่พักย่านต้าอัน และเดินไล่เก็บแลนด์มาร์กย่านซินอี้–Taipei 101 ยามค่ำคืน',
+          hotel: 'Park Taipei Hotel (Daan)',
+          hotelChinese: '台北美侖大飯店',
+          hotelMapQuery: 'Park Taipei Hotel Daan Taipei',
+          transitDetails: [
+            {
+              from: 'สนามบินเถาหยวน (TPE)',
+              to: 'HSR Taipei Station → Park Taipei Hotel',
+              mode: 'Airport MRT + MRT',
+              duration: '60-75 นาที',
+              fare: 'Airport MRT ~NT$160 / MRT ~NT$20 (แตะ EasyCard)',
+              steps: [
+                '1. รับกระเป๋าเสร็จแล้วเดินตามป้าย Taoyuan Airport MRT ขึ้นขบวน Express (สายสีม่วง) ลงสถานี Taipei Main Station',
+                '2. แวะเคาน์เตอร์ HSR Taipei Station ยื่นพาสปอร์ต + ใบยืนยัน Klook รับตั๋วกระดาษเฉพาะ 2 เที่ยวของ Day 2 (ไทเป–เจียอี้, เจียอี้–ไทจง) ไว้ก่อน ยังไม่ต้องรับเที่ยวขากลับ Day 4 เพื่อเก็บสิทธิ์เปลี่ยนรอบออนไลน์ได้เอง',
+                '3. เดินไปขึ้น MRT สายสีแดง (Red Line ฝั่งมุ่งหน้า Xiangshan) ลงสถานี Daan แล้วเดินเข้า Park Taipei Hotel'
+              ]
+            },
+            {
+              from: 'Park Taipei Hotel',
+              to: 'Uni-ustyle (Dream Plaza)',
+              mode: 'MRT (หรือเดิน)',
+              duration: '15 นาที (MRT)',
+              fare: '~NT$20 (แตะ EasyCard)',
+              steps: [
+                '1. เดินไปขึ้น MRT สถานี Daan (สายสีน้ำตาล) นั่ง 1 สถานีลง Zhongxiao Fuxing',
+                '2. เปลี่ยนเป็นสายสีน้ำเงิน (Blue Line ฝั่งมุ่งหน้า Nangang) นั่ง 3 สถานีลงสถานี Taipei City Hall (ทางออก 2) จะเชื่อมเข้าห้าง Uni-ustyle ทันที',
+                '(หรือเดินชมเมืองจากโรงแรม ~35-40 นาที)'
+              ]
+            },
+            {
+              from: 'Uni-ustyle',
+              to: 'Fubon Art Museum → ATT 4 FUN → Taipei 101',
+              mode: 'เดิน',
+              duration: '15-20 นาที (รวมเดินทั้งหมด)',
+              fare: 'ฟรี',
+              steps: [
+                'เดินไล่จากทิศเหนือลงทิศใต้ตามถนนในย่านซินอี้เป็นเส้นทางเดียวจบ:',
+                '1. จาก Uni-ustyle เดินไป Fubon Art Museum (~6-8 นาที)',
+                '2. เดินต่อไป ATT 4 FUN Xinyi Store (~5-7 นาที)',
+                '3. ข้ามถนนมาฝั่ง Taipei 101 Shopping Center (~3-5 นาที)'
+              ]
+            },
+            {
+              from: 'Taipei 101',
+              to: 'Park Taipei Hotel',
+              mode: 'MRT',
+              duration: '5-10 นาที',
+              fare: '~NT$20 (แตะ EasyCard)',
+              steps: [
+                '1. ลงสถานี MRT Taipei 101 / World Trade Center (สายสีแดง ฝั่งมุ่งหน้า Tamsui/Beitou)',
+                '2. นั่งเพียง 2 สถานี ลงสถานี Daan แล้วเดินเข้าโรงแรม'
+              ]
+            }
+          ],
+          items: [
+            {
+              id: 'd1_1',
+              order: 1,
+              time: 'สาย · 10:55 น.',
+              title: 'เดินทางจาก กทม. - ไทเป (สนามบินเถาหยวน TPE)',
+              chinese: '桃園國際機場',
+              transit: 'เที่ยวบินตรง BKK → TPE',
+              fare: 'ถึงสนามบิน TPE 15:25 น.',
+              bullets: [
+                'เที่ยวบินตรง BKK (10:55) - ถึงสนามบินเถาหยวน TPE (15:25)',
+                'รับกระเป๋าเสร็จแล้วเดินตามป้าย Taoyuan Airport MRT ขึ้นขบวน Express (สายสีม่วง) ลงสถานี Taipei Main Station'
+              ],
+              lat: 25.0797,
+              lng: 121.2342,
+              mapQuery: 'Taoyuan International Airport'
+            },
+            {
+              id: 'd1_2',
+              order: 2,
+              time: 'เย็น',
+              title: 'Taipei Main Station & Park Taipei Hotel',
+              chinese: '台北車站 高鐵售票處 / 台北美侖大飯店',
+              transit: 'Airport MRT + MRT สายสีแดง (60-75 นาที)',
+              fare: 'Airport MRT ~NT$160 / MRT ~NT$20 (แตะ EasyCard)',
+              bullets: [
+                'นั่ง Airport MRT เข้าเมือง แวะเคาน์เตอร์ HSR Taipei Station ยื่นพาสปอร์ต + ใบยืนยัน Klook',
+                'ทริครับตั๋ว THSR (ยืดหยุ่นสูงสุด): รับตั๋วกระดาษเฉพาะ 2 เที่ยวของ Day 2 (ไทเป–เจียอี้, เจียอี้–ไทจง) ไว้ก่อน ยังไม่ต้องรับเที่ยวขากลับ Day 4 เพื่อเก็บสิทธิ์เปลี่ยนรอบออนไลน์ได้เอง',
+                'ต่อ MRT สายสีแดง (ฝั่งมุ่งหน้า Xiangshan) ลงสถานี Daan เช็กอินและเก็บกระเป๋าที่ Park Taipei Hotel'
+              ],
+              lat: 25.0478,
+              lng: 121.5170,
+              mapQuery: 'Taipei Main Station'
+            },
+            {
+              id: 'd1_3',
+              order: 3,
+              time: 'เย็น',
+              title: 'Park Taipei Hotel (เช็กอิน & เก็บกระเป๋า)',
+              chinese: '台北美侖大飯店',
+              transit: 'MRT สายสีแดง ลงสถานี Daan',
+              fare: 'ที่พักคืนที่ 1 (ย่าน Daan)',
+              bullets: [
+                'เช็กอินและเก็บกระเป๋าที่โรงแรม พักผ่อนเตรียมตัวออกเดินเที่ยวช่วงค่ำย่านซินอี้',
+                'ขาไป Uni-ustyle: ขึ้น MRT สถานี Daan (สายสีน้ำตาล) นั่ง 1 สถานีลง Zhongxiao Fuxing เปลี่ยนเป็นสายสีน้ำเงิน (ฝั่งมุ่งหน้า Nangang) นั่ง 3 สถานีลง Taipei City Hall (ทางออก 2) เชื่อมเข้าห้างทันที (หรือเดินชมเมือง ~35-40 นาที)'
+              ],
+              lat: 25.0329,
+              lng: 121.5435,
+              mapQuery: 'Park Taipei Hotel Daan Taipei'
+            },
+            {
+              id: 'd1_4',
+              order: 4,
+              time: 'ค่ำ',
+              title: 'Uni-ustyle (Dream Plaza)',
+              chinese: '統一時代百貨台北店',
+              transit: 'MRT ลง Taipei City Hall ทางออก 2 (~15 นาที)',
+              fare: '~NT$20 (แตะ EasyCard) · เปิดถึง 21:30 น.',
+              bullets: [
+                'ไฮไลต์: ขึ้นบันไดเลื่อนไปลานกลางแจ้งชั้น 2 เก็บมุมถ่ายรูปสุดฮิตคู่กับตึก Taipei 101 ยามค่ำคืนแบบเต็มตึก (ห้างเปิดถึง 21:30 น.)'
+              ],
+              lat: 25.0405,
+              lng: 121.5656,
+              mapQuery: 'Uni-President Department Store Taipei'
+            },
+            {
+              id: 'd1_5',
+              order: 5,
+              time: 'ค่ำ',
+              title: 'Fubon Art Museum',
+              chinese: '富邦美術館',
+              transit: 'เดินต่อจาก Uni-ustyle ~6-8 นาที',
+              fare: 'ฟรี (ถ่ายรูปมุมด้านนอก)',
+              bullets: [
+                'เดินต่อจาก Uni-ustyle ประมาณ 6-8 นาที แวะเก็บมุมถ่ายรูปสุดฮิตด้านหน้าพิพิธภัณฑ์ศิลปะคู่กับตึก Taipei 101',
+                'ด้านในพิพิธภัณฑ์ปิด 18:00 น. สามารถเดินถ่ายรูปมุมด้านนอกและแสงไฟยามค่ำได้'
+              ],
+              lat: 25.0384,
+              lng: 121.5698,
+              mapQuery: 'Fubon Art Museum Taipei'
+            },
+            {
+              id: 'd1_6',
+              order: 6,
+              time: 'ค่ำ',
+              title: 'ATT 4 FUN Xinyi Store',
+              chinese: 'ATT 4 FUN 信義店',
+              transit: 'เดินต่อ ~5-7 นาที',
+              fare: 'เปิดถึง 22:00 น.',
+              bullets: [
+                'เดินต่อประมาณ 5-7 นาที ตามรอยฉากซีรีส์ "รักใสๆ หัวใจ 4 ดวง" ภาค 1',
+                'เดินเล่นช้อปปิ้งย่านซินอี้ (เปิดถึง 22:00 น.)'
+              ],
+              lat: 25.0354,
+              lng: 121.5662,
+              mapQuery: 'ATT 4 FUN Xinyi Store Taipei'
+            },
+            {
+              id: 'd1_7',
+              order: 7,
+              time: 'ค่ำ',
+              title: 'Taipei 101 Shopping Center',
+              chinese: '台北101購物中心',
+              transit: 'ข้ามถนน ~3-5 นาที · ขากลับ MRT สายสีแดง 2 สถานี',
+              fare: 'ขากลับ ~NT$20 (แตะ EasyCard)',
+              bullets: [
+                'ข้ามถนนมาเดินเล่นและหาของกินมื้อเย็นในห้าง (เปิดถึง 21:30 น.)',
+                'มื้อเย็น: มีทั้ง Food Court ชั้น B1, Din Tai Fung และร้านอาหารไต้หวันให้เลือกหลากหลาย',
+                'ทานเสร็จแล้วลงสถานี MRT Taipei 101 / World Trade Center (สายสีแดง ฝั่งมุ่งหน้า Tamsui/Beitou) นั่งเพียง 2 สถานีลงสถานี Daan เดินเข้าโรงแรม'
+              ],
+              lat: 25.0339,
+              lng: 121.5645,
+              mapQuery: 'Taipei 101 Shopping Center'
+            }
+          ]
+        },
+
+        {
+          id: 'day2',
+          label: 'Day 2',
+          route: 'ไทเป → เจียอี้ (ม.จงเจิ้ง) → ไทจง',
+          summary: 'นั่ง THSR สู่เจียอี้ ตามรอยซีรีส์ F4 ที่โรงเรียนอิงเต๋อ (ม.จงเจิ้ง) ครบทุกจุด แล้วนั่ง THSR ต่อเข้าเมืองไทจง',
+          hotel: 'CityInn Hotel Plus Taichung Station Branch',
+          hotelChinese: '新驛旅店 台中車站店',
+          hotelMapQuery: 'CityInn Hotel Plus Taichung Station Branch',
+          transitDetails: [
+            {
+              from: 'Park Taipei Hotel',
+              to: 'HSR Taipei Station',
+              mode: 'MRT',
+              duration: '25-30 นาที',
+              fare: '~NT$20 (เผื่อเวลาเดินในสถานี)',
+              steps: [
+                '1. เช็กเอาต์และเดินไปขึ้น MRT สถานี Daan (สายสีแดง ฝั่งมุ่งหน้า Tamsui/Beitou)',
+                '2. นั่งตรงไปลงสถานี Taipei Main Station แล้วเดินตามป้าย HSR ไปยังชานชาลารถไฟความเร็วสูง'
+              ]
+            },
+            {
+              from: 'HSR Taipei Station',
+              to: 'สถานี THSR Chiayi',
+              mode: 'THSR',
+              duration: '1 ชม. 27 นาที',
+              fare: 'ใช้ตั๋ว Klook ที่รับมาแล้ว (ลด 15% ~NT$920)',
+              steps: [
+                'ขึ้นรถไฟความเร็วสูง THSR เที่ยวที่ 1 (แนะนำรอบ 08:46 น. ขบวน 0615 หรือรอบ 09:21 น. ขบวน 0619)',
+                'ถึงสถานีเจียอี้แล้วนำกระเป๋าเดินทางฝากตู้ล็อกเกอร์ในสถานี'
+              ]
+            },
+            {
+              from: 'สถานี THSR Chiayi',
+              to: 'ม.แห่งชาติจงเจิ้ง (CCU)',
+              mode: 'Taxi / Uber',
+              duration: '25-30 นาที',
+              fare: '~NT$650-850/เที่ยว (เตรียมเงินสดหรือจ่ายผ่านแอป)',
+              steps: [
+                'เรียกแท็กซี่จากคิวหน้าสถานี THSR เจียอี้ หรือเรียกผ่านแอป Uber / 55688 ไปส่งที่ประตูหน้ามหาวิทยาลัย (CCU Main Gate)',
+                'ทริค: ลองใช้ Google Translate ถามคนขับขาไปว่าสะดวกมารับขากลับตอน 15:45 น. ไหม แล้วขอ LINE ไว้ จะได้ไม่ต้องลุ้นเรียกรถขากลับ'
+              ]
+            },
+            {
+              from: 'ม.แห่งชาติจงเจิ้ง (CCU)',
+              to: 'สถานี THSR Chiayi',
+              mode: 'Taxi / Uber',
+              duration: '30-45 นาที (รวมรอรถ)',
+              fare: '~NT$650-850/เที่ยว',
+              steps: [
+                'เริ่มเรียกรถผ่านแอป Uber หรือ 55688 (หรือนัดคนขับขาไป) ช่วง 15:40-15:45 น. เผื่อเวลารอรถ 10-15 นาที เพื่อกลับมารับกระเป๋าที่ล็อกเกอร์ให้ทันรถไฟ'
+              ]
+            },
+            {
+              from: 'สถานี THSR Chiayi',
+              to: 'สถานี THSR Taichung',
+              mode: 'THSR',
+              duration: '25-35 นาที',
+              fare: 'ใช้ตั๋ว Klook ที่รับมาแล้ว (ลด 15% ~NT$325)',
+              steps: [
+                'ขึ้นรถไฟความเร็วสูง THSR เที่ยวที่ 2 (แนะนำรอบ 16:32 น. ขบวน 0660 หรือรอบ 16:58 น. ขบวน 0842)'
+              ]
+            },
+            {
+              from: 'สถานี THSR Taichung',
+              to: 'CityInn Hotel Plus Taichung Station',
+              mode: 'TRA (รถไฟธรรมดา) + เดิน',
+              duration: '20-25 นาที',
+              fare: '~NT$15 (แตะ EasyCard)',
+              steps: [
+                '1. เดินตามป้าย TRA ผ่านทางเชื่อมในอาคาร (~5-10 นาที) ไปสถานี Xinwuri',
+                '2. แตะบัตร EasyCard ขึ้นขบวน Local Train (ฝั่งขึ้นเหนือ Northbound) นั่งไปลงสถานีรถไฟ Taichung (3 สถานี)',
+                '3. เดินออกฝั่งด้านหลังสถานีรถไฟ (ถนน Fuxing) เข้าเช็กอินโรงแรม'
+              ]
+            }
+          ],
+          items: [
+            {
+              id: 'd2_1',
+              order: 1,
+              time: 'เช้า · 08:46 น.',
+              title: 'เดินทางจากไทเป - เจียอี้ (THSR เที่ยวที่ 1)',
+              chinese: '高鐵嘉義站',
+              transit: 'MRT (25-30 นาที) + THSR (1 ชม. 27 นาที)',
+              fare: 'ตั๋ว Klook ลด 15% ~NT$920 + ล็อกเกอร์สถานี',
+              bullets: [
+                'เช็กเอาต์และนั่ง MRT สายสีแดง (ฝั่งมุ่งหน้า Tamsui/Beitou) ไปลง Taipei Main Station เดินตามป้าย HSR ไปยังชานชาลา',
+                'ขึ้นรถไฟความเร็วสูง THSR รอบ 08:46 น. (ขบวน 0615 ถึง 10:13 น.) หรือรอบ 09:21 น. (ขบวน 0619 ถึง 10:48 น.)',
+                'ถึงสถานี THSR Chiayi แล้วฝากกระเป๋าไว้ที่ตู้ล็อกเกอร์ในสถานี'
+              ],
+              lat: 23.4596,
+              lng: 120.3232,
+              mapQuery: 'THSR Chiayi Station'
+            },
+            {
+              id: 'd2_2',
+              order: 2,
+              time: 'สาย - บ่าย',
+              title: 'มหาวิทยาลัยแห่งชาติจงเจิ้ง (CCU - อิงเต๋อ)',
+              chinese: '國立中正大學',
+              transit: 'Taxi / Uber (~25-30 นาที)',
+              fare: '~NT$650-850/เที่ยว (เงินสดหรือผ่านแอป)',
+              bullets: [
+                'นั่งแท็กซี่จากคิวหน้าสถานี THSR เจียอี้ หรือเรียก Uber / 55688 (~25-30 นาที) ไปส่งประตูหน้ามหาวิทยาลัย (CCU Main Gate) ตามรอยซีรีส์ "รักใสๆ หัวใจ 4 ดวง" (Meteor Garden 2001)',
+                'ไฮไลต์จุดถ่ายรูป: บันไดใหญ่ Activity Center (F4 เปิดตัว), ทะเลสาบหนิงจิ้ง, ตึกอธิการบดี, ลานน้ำพุโรมัน (ฉากจบการศึกษาภาค 2), ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (ซานไช่), อาคารเรียนรวม (ฉากหกสูง), โรงยิม (ประตู รร.อิงเต๋อ) และถนนที่มีต้นไม้สองข้างทาง (ถนนซิวเต๋อ)',
+                'มื้อเที่ยง: แวะทานใน ม. (湖畔咖啡 ริมทะเลสาบ) หรือโซนถนนเสินหนงหน้า ม. (ก๋วยเตี๋ยวเนื้อ 中正大四喜牛肉麵, ข้าวหน้าญี่ปุ่น ฯลฯ แนะนำพกเงินสด)'
+              ],
+              tip: 'ทริคแท็กซี่: ลองใช้ Google Translate ถามคนขับขาไปว่าสะดวกมารับขากลับตอน 15:45 น. ไหม แล้วขอ LINE ไว้ จะได้ไม่ต้องลุ้นเรียกรถขากลับ | กดปุ่มด้านล่างเพื่อเปิดคู่มือตามรอย F4 ฉบับเต็มทั้ง 8 จุด',
+              actionF4: true,
+              lat: 23.5622,
+              lng: 120.4730,
+              mapQuery: 'National Chung Cheng University Chiayi'
+            },
+            {
+              id: 'd2_3',
+              order: 3,
+              time: 'เย็น · 16:32 น.',
+              title: 'เดินทางจากเจียอี้ - ไทจง (THSR เที่ยวที่ 2)',
+              chinese: '高鐵台中站 / 台鐵新烏日站',
+              transit: 'Taxi (30-45 นาที รวมรอรถ) + THSR (25-35 นาที)',
+              fare: 'ตั๋ว Klook ลด 15% ~NT$325',
+              bullets: [
+                'เริ่มเรียกรถออกจาก ม. ช่วง 15:40-15:45 น. (เผื่อเวลารอรถ 10-15 นาที) กลับมาเอากระเป๋าที่ตู้ล็อกเกอร์สถานี THSR เจียอี้',
+                'ขึ้นรถไฟความเร็วสูง THSR เที่ยวที่ 2 รอบ 16:32 น. (ขบวน 0660 ถึง 17:00 น.) หรือรอบ 16:58 น. (ขบวน 0842 ถึง 17:35 น.)'
+              ],
+              lat: 24.1121,
+              lng: 120.6157,
+              mapQuery: 'THSR Taichung Station'
+            },
+            {
+              id: 'd2_4',
+              order: 4,
+              time: 'เย็น - ค่ำ',
+              title: 'CityInn Hotel Plus Taichung Station Branch',
+              chinese: '新驛旅店 台中車站店',
+              transit: 'TRA Xinwuri → Taichung + เดิน (20-25 นาที)',
+              fare: '~NT$15 (แตะ EasyCard)',
+              bullets: [
+                'เดินตามป้าย TRA ผ่านทางเชื่อมในอาคาร (~5-10 นาที) ไปสถานี Xinwuri',
+                'แตะบัตร EasyCard ขึ้นขบวน Local Train (ฝั่งขึ้นเหนือ Northbound) นั่งไปลงสถานีรถไฟ Taichung (3 สถานี)',
+                'เดินออกฝั่งด้านหลังสถานีรถไฟ (ถนน Fuxing) เข้าเช็กอินโรงแรม และพักผ่อน/หาของกินยามเย็นย่านสถานีรถไฟไทจง'
+              ],
+              lat: 24.1353,
+              lng: 120.6881,
+              mapQuery: 'CityInn Hotel Plus Taichung Station Branch'
+            }
+          ]
+        },
+
+        {
+          id: 'day3',
+          label: 'Day 3',
+          route: 'ไทจง → ทะเลสาบสุริยันจันทรา',
+          summary: 'นั่งรถบัสสาย 6670 ขึ้นสู่ Sun Moon Lake ล่องเรือแวะ 3 ท่าเรือ ขึ้นกระเช้าชมวิว และปั่นจักรยานเลียบน้ำไป Xiangshan',
+          hotel: 'Shui Sha Lian Hotel (Shuishe)',
+          hotelChinese: '水沙連大飯店',
+          hotelMapQuery: 'Shui Sha Lian Hotel Sun Moon Lake',
+          transitDetails: [
+            {
+              from: 'CityInn Hotel Plus Taichung Station',
+              to: 'Taichung Transit Center',
+              mode: 'เดิน',
+              duration: '5-8 นาที',
+              fare: 'ฟรี',
+              steps: [
+                '1. เช็กเอาต์แล้วเดินลอดใต้สถานีรถไฟไทจงข้ามมาฝั่งด้านหน้า',
+                '2. เดินไปที่ Taichung Transit Center ชั้น 1 โซน G (ติดสถานีรถไฟไทจง ถนน Jianguo เลขที่ 300)'
+              ]
+            },
+            {
+              from: 'Taichung Transit Center',
+              to: 'Sun Moon Lake (Shuishe)',
+              mode: 'รถบัส (Nantou Bus)',
+              duration: '2 ชั่วโมง',
+              fare: 'NT$169 (แตะ EasyCard) / NT$193 (เงินสด)',
+              steps: [
+                '1. ขึ้นรถบัส Nantou Bus สาย 6670 (แนะนำรอบ 08:30-08:45 น.) แตะ EasyCard ขึ้น-ลงรถได้เลย (เก็บกระเป๋าใต้ท้องรถได้)',
+                '2. ลงป้ายสุดสาย Shuishe Visitor Center แล้วเดินไปฝากกระเป๋าที่ Shui Sha Lian Hotel (~5 นาที)'
+              ]
+            },
+            {
+              from: 'Shuishe Pier',
+              to: 'Xuanguang Temple → Ita Thao',
+              mode: 'เรือข้ามฟาก',
+              duration: 'เที่ยวละ 10-15 นาที',
+              fare: 'ซื้อ Combo เรือ+กระเช้าใน Klook หรือหน้างาน NT$300 (เรือรอบสุดท้าย ~17:00 น.)',
+              steps: [
+                'ขึ้นเรือข้ามฟากที่ท่าเรือ Shuishe หน้าโรงแรม แวะวัด Xuanguang (กินไข่ต้มใบชา) แล้วนั่งเรือต่อไปลงท่าเรือ Ita Thao'
+              ]
+            },
+            {
+              from: 'ท่าเรือ Ita Thao',
+              to: 'Sun Moon Lake Ropeway → ท่าเรือ Shuishe',
+              mode: 'เดิน + กระเช้า + เรือ',
+              duration: '1.5-2 ชั่วโมง (รวมกิจกรรม)',
+              fare: 'กระเช้าหน้างาน NT$420 (แนะนำซื้อ Combo Klook)',
+              steps: [
+                '1. เดินเลียบทางเดินริมน้ำจากฝั่ง Ita Thao ไปสถานีกระเช้า (~15 นาที) นั่งกระเช้าไป-กลับชมวิว (เที่ยวละ ~7 นาที / ปิดขายตั๋ว 16:00 น.)',
+                '2. เดินกลับท่าเรือ Ita Thao นั่งเรือข้ามฟากกลับฝั่ง Shuishe (แนะนำขึ้นเรือก่อน 16:00 น. เผื่อคิว)'
+              ]
+            },
+            {
+              from: 'Shuishe Pier',
+              to: 'Xiangshan Visitor Center (ไป-กลับ)',
+              mode: 'จักรยาน / E-bike',
+              duration: '1-1.5 ชั่วโมง (ไป-กลับ)',
+              fare: '~NT$150-300+ (ร้านเช่าปิด ~17:30-18:00 น.)',
+              steps: [
+                'เช่าจักรยานหรือ E-bike แถวท่าเรือ Shuishe ปั่นตามทางจักรยานเลียบน้ำไป Xiangshan Visitor Center (ระยะทางขาละ ~3 กม.)'
+              ]
+            }
+          ],
+          items: [
+            {
+              id: 'd3_1',
+              order: 1,
+              time: 'เช้า · 08:30 น.',
+              title: 'Taichung Transit Center → Sun Moon Lake',
+              chinese: '台中轉運中心',
+              transit: 'เดิน 5-8 นาที + รถบัส Nantou Bus สาย 6670 (~2 ชม.)',
+              fare: 'NT$169 (EasyCard) / NT$193 (เงินสด)',
+              bullets: [
+                'เช็กเอาต์แล้วเดินลอดใต้สถานีรถไฟไทจงข้ามมาฝั่งด้านหน้า ไปที่ Taichung Transit Center ชั้น 1 โซน G (ถนน Jianguo เลขที่ 300)',
+                'ขึ้นรถบัส Nantou Bus สาย 6670 (แนะนำรอบ 08:30-08:45 น.) แตะ EasyCard ขึ้น-ลงได้เลย (เก็บกระเป๋าใต้ท้องรถได้) ลงป้ายสุดสาย Shuishe Visitor Center'
+              ],
+              lat: 24.1369,
+              lng: 120.6852,
+              mapQuery: 'Taichung Transit Center'
+            },
+            {
+              id: 'd3_2',
+              order: 2,
+              time: 'สาย · 10:30 น.',
+              title: 'Shui Sha Lian Hotel & ท่าเรือ Shuishe',
+              chinese: '水沙連大飯店 / 水社碼頭',
+              transit: 'เดิน ~5 นาทีจากป้ายรถบัส → ลงเรือข้ามฟาก',
+              fare: 'Combo เรือ+กระเช้าใน Klook หรือหน้างาน NT$300',
+              bullets: [
+                'เดินจาก Shuishe Visitor Center ไปฝากกระเป๋าที่ Shui Sha Lian Hotel (~5 นาที)',
+                'ขึ้นเรือข้ามฟากที่ท่าเรือ Shuishe หน้าโรงแรม เริ่มล่องทะเลสาบสุริยันจันทรา (เรือรอบสุดท้าย ~17:00 น.)'
+              ],
+              lat: 23.8648,
+              lng: 120.9135,
+              mapQuery: 'Shui Sha Lian Hotel Sun Moon Lake'
+            },
+            {
+              id: 'd3_3',
+              order: 3,
+              time: 'สาย · 11:00 น.',
+              title: 'วัด Xuanguang (ไข่ต้มใบชาอาม่า)',
+              chinese: '玄光寺',
+              transit: 'เรือข้ามฟาก (~10-15 นาที)',
+              fare: 'ไข่ต้มใบชา (เตรียมเงินสด)',
+              bullets: [
+                'ลงท่าเรือ Xuanguang แวะวัด Xuanguang ชิมไข่ต้มใบชาอาม่าเจ้าดัง เดินขึ้นไหว้พระชมวิวทะเลสาบมุมกว้าง และถ่ายรูปกับหินสลักชื่อทะเลสาบ'
+              ],
+              lat: 23.8544,
+              lng: 120.9154,
+              mapQuery: 'Xuanguang Temple Sun Moon Lake'
+            },
+            {
+              id: 'd3_4',
+              order: 4,
+              time: 'เที่ยง · 12:00 – 13:15 น.',
+              title: 'ท่าเรือ Ita Thao (สตรีทฟู้ดชนเผ่า)',
+              chinese: '伊達邵碼頭',
+              transit: 'เรือข้ามฟาก (~10-15 นาที)',
+              fare: 'เตรียมเงินสดสำหรับสตรีทฟู้ด',
+              bullets: [
+                'นั่งเรือต่อไปลงท่าเรือ Ita Thao เดินเล่นทานมื้อเที่ยงย่าน Ita Thao Shopping District: ปีกไก่ยัดไส้ข้าวเหนียว, หมูป่าย่าง และชานมอัสสัม'
+              ],
+              lat: 23.8485,
+              lng: 120.9317,
+              mapQuery: 'Ita Thao Pier Sun Moon Lake'
+            },
+            {
+              id: 'd3_5',
+              order: 5,
+              time: 'บ่าย · 13:30 – 15:15 น.',
+              title: 'กระเช้า Sun Moon Lake Ropeway',
+              chinese: '日月潭纜車站',
+              transit: 'เดินเลียบน้ำ ~15 นาทีจาก Ita Thao + กระเช้า (เที่ยวละ ~7 นาที)',
+              fare: 'หน้างาน NT$420 (แนะนำซื้อ Combo Klook)',
+              bullets: [
+                'เดินเลียบทางเดินริมน้ำจากฝั่ง Ita Thao ไปสถานีกระเช้า (~15 นาที) นั่งกระเช้าไป-กลับชมวิว (เที่ยวละ ~7 นาที / เลือกต่อคิวกระเช้าพื้นกระจกใส Crystal Cabin ได้ฟรี)',
+                'เดินกลับท่าเรือ Ita Thao นั่งเรือข้ามฟากกลับฝั่ง Shuishe (แนะนำขึ้นเรือก่อน 16:00 น. เผื่อคิว)'
+              ],
+              tip: 'กระเช้าปิดขายตั๋ว 16:00 น. และเรือข้ามฟากรอบสุดท้ายประมาณ 17:00 น.',
+              lat: 23.8529,
+              lng: 120.9383,
+              mapQuery: 'Sun Moon Lake Ropeway Station'
+            },
+            {
+              id: 'd3_6',
+              order: 6,
+              time: 'เย็น · 16:00 – 17:30 น.',
+              title: 'Xiangshan Visitor Center (ปั่นจักรยานแสงเย็น)',
+              chinese: '向山行政暨遊客中心',
+              transit: 'เช่าจักรยาน / E-bike (~1-1.5 ชม. ไป-กลับ · ขาละ ~3 กม.)',
+              fare: '~NT$150-300+ (ร้านเช่าปิด ~17:30-18:00 น.)',
+              bullets: [
+                'เช็กอินเข้าห้องพัก แล้วเช่าจักรยานหรือ E-bike แถวท่าเรือ Shuishe ปั่นตามทางจักรยานเลียบน้ำไป Xiangshan Visitor Center (ระยะทางขาละ ~3 กม.)',
+                'มื้อเย็น: ทานอาหารแถวท่าเรือ Shuishe (ร้านอาหารส่วนใหญ่ปิด 19:00–20:00 น.)'
+              ],
+              tip: 'ร้านเช่าจักรยานปิด ~17:30–18:00 น. หากเหนื่อยสามารถยกไปปั่นรอบเช้า Day 4 (08:00–09:30 น.) แทนได้',
+              lat: 23.8511,
+              lng: 120.9016,
+              mapQuery: 'Xiangshan Visitor Center Sun Moon Lake'
+            }
+          ]
+        },
+
+        {
+          id: 'day4',
+          label: 'Day 4',
+          route: 'Sun Moon Lake → ไทเป & ตั้นสุ่ย',
+          summary: 'ตื่นชมหมอกยามเช้า นั่งบัสและ THSR กลับไทเป ฝากกระเป๋า ทานอาเก่ยเจย์โจว และชมพระอาทิตย์ตกริมแม่น้ำตั้นสุ่ย',
+          hotel: 'CHECK inn Select New Taipei Sanchong Waterfront',
+          hotelChinese: '雀客藏居 新北三重水漾',
+          hotelMapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront',
+          transitDetails: [
+            {
+              from: 'Sun Moon Lake (Shuishe)',
+              to: 'สถานี THSR Taichung',
+              mode: 'รถบัส (Nantou Bus)',
+              duration: '1 ชม. 30 นาที - 1 ชม. 45 นาที',
+              fare: 'NT$146 (แตะ EasyCard) / NT$166 (เงินสด)',
+              steps: [
+                'เช็กเอาต์แล้วเดินไปรอขึ้นรถบัส Nantou Bus สาย 6670 หน้า Shuishe Visitor Center (แนะนำมารอก่อนรถออก 15-20 นาที ขึ้นรอบประมาณ 10:30 น.) ลงที่ป้ายสถานี THSR Taichung'
+              ]
+            },
+            {
+              from: 'สถานี THSR Taichung',
+              to: 'HSR Taipei Station',
+              mode: 'THSR',
+              duration: '50-60 นาที',
+              fare: 'ใช้ตั๋ว Klook ที่รับมาแล้ว (ลด 15% NT$595)',
+              steps: [
+                '1. หากถึงสถานี THSR Taichung เร็วหรือช้ากว่ากำหนด สามารถกดเปลี่ยนรอบออนไลน์ผ่านเว็บ THSR Pass ได้เอง (ก่อนรถออกอย่างน้อย 30 นาที)',
+                '2. นำพาสปอร์ต + ใบยืนยัน Klook ไปรับตั๋วกระดาษเที่ยวขากลับ (ไทจง–ไทเป) ที่เคาน์เตอร์สถานี THSR Taichung',
+                '3. ขึ้นรถไฟความเร็วสูง THSR เที่ยวที่ 3 (แนะนำจองรอบประมาณ 13:00 น. เผื่อรถติด)',
+                '(ทริค: หากรับตั๋วกระดาษแล้วเปลี่ยนรอบที่เคาน์เตอร์ฟรี 1 ครั้ง หรือถ้าตกรอบนำตั๋วเดิมขึ้นตู้ Non-Reserved ตู้ 10-12 ขบวนถัดไปได้เลย)'
+              ]
+            },
+            {
+              from: 'Taipei Main Station',
+              to: 'CHECK inn Select Sanchong Waterfront',
+              mode: 'Airport MRT',
+              duration: '15-20 นาที',
+              fare: '~NT$30 (แตะ EasyCard)',
+              steps: [
+                '1. เดินเชื่อมไปสถานี Airport MRT Taipei Main Station (A1) ขึ้นขบวน Commuter (สายสีน้ำเงิน)',
+                '2. นั่งเพียง 1 สถานีลงสถานี Sanchong (A2) แล้วเดินเข้าโรงแรมเพื่อฝากกระเป๋า',
+                '(แผนสำรอง: หากถึง Taipei Main Station หลัง 14:30 น. แนะนำฝากกระเป๋าในล็อกเกอร์สถานีแล้วไปตั้นสุ่ยเลย)'
+              ]
+            },
+            {
+              from: 'CHECK inn Select Sanchong',
+              to: 'ตั้นสุ่ย (Tamsui Old Street) & ร้านอาเก่ยเจย์โจว',
+              mode: 'MRT',
+              duration: '45-55 นาที',
+              fare: '~NT$45-50 (แตะ EasyCard) / ร้านอาเก่ยรับเฉพาะเงินสด',
+              steps: [
+                '1. ขึ้น MRT สายสีส้มที่สถานี Sanchong ไปลงสถานี Minquan W. Rd.',
+                '2. เปลี่ยนเป็น MRT สายสีแดง (Red Line) นั่งยาวสุดสายลงสถานี Tamsui',
+                '3. เดินเข้าถนนโบราณตั้นสุ่ย (~10 นาทีทางราบ) ไปร้าน 淡水老街文化阿給 (เลขที่ 138 ถนนจงเจิ้ง)'
+              ]
+            },
+            {
+              from: 'Tamsui',
+              to: 'CHECK inn Select Sanchong Waterfront',
+              mode: 'MRT',
+              duration: '45-55 นาที',
+              fare: '~NT$45-50 (แตะ EasyCard)',
+              steps: [
+                'นั่ง MRT สายสีแดงย้อนกลับมาลงสถานี Minquan W. Rd. (สามารถแวะลงสถานี Jiantan เดินตลาดกลางคืนซื่อหลินก่อนได้) แล้วเปลี่ยนสายสีส้มลงสถานี Sanchong'
+              ]
+            }
+          ],
+          items: [
+            {
+              id: 'd4_1',
+              order: 1,
+              time: 'เช้า · 07:00 – 10:30 น.',
+              title: 'Shuishe Visitor Center (ขึ้นบัส 6670 กลับไทจง)',
+              chinese: '水社遊客中心',
+              transit: 'Nantou Bus สาย 6670 (1 ชม. 30-45 นาที)',
+              fare: 'NT$146 (EasyCard) / NT$166 (เงินสด)',
+              bullets: [
+                'ชมหมอกยามเช้า ทานอาหารเช้าที่โรงแรม และเดินเล่นริมน้ำ (หรือปั่นจักรยานรอบเช้า 08:00–09:30 น.)',
+                'เช็กเอาต์แล้วเดินไปรอขึ้นรถบัส Nantou Bus สาย 6670 หน้า Shuishe Visitor Center (แนะนำมารอก่อนรถออก 15-20 นาที ขึ้นรอบประมาณ 10:30 น.) ลงที่ป้ายสถานี THSR Taichung'
+              ],
+              lat: 23.8665,
+              lng: 120.9137,
+              mapQuery: 'Shuishe Visitor Center Sun Moon Lake'
+            },
+            {
+              id: 'd4_2',
+              order: 2,
+              time: 'บ่าย · 13:00 น.',
+              title: 'THSR ไทจง → Taipei Main Station (เที่ยวที่ 3)',
+              chinese: '高鐵台中站 → 台北車站',
+              transit: 'THSR เที่ยวที่ 3 (50-60 นาที)',
+              fare: 'ตั๋ว Klook ลด 15% NT$595',
+              bullets: [
+                'หากถึงสถานี THSR Taichung เร็วหรือช้ากว่ากำหนด สามารถกดเปลี่ยนรอบออนไลน์ผ่านเว็บ THSR Pass ได้เอง (ก่อนรถออกอย่างน้อย 30 นาที)',
+                'นำพาสปอร์ต + ใบยืนยัน Klook ไปรับตั๋วกระดาษเที่ยวขากลับ (ไทจง–ไทเป) ที่เคาน์เตอร์สถานี THSR Taichung แล้วขึ้น THSR เที่ยวที่ 3 (แนะนำจองรอบประมาณ 13:00 น. เผื่อรถติด)'
+              ],
+              tip: 'ทริค: หากรับตั๋วกระดาษแล้วเปลี่ยนรอบที่เคาน์เตอร์ฟรี 1 ครั้ง หรือถ้าตกรอบนำตั๋วเดิมขึ้นตู้ Non-Reserved ตู้ 10-12 ขบวนถัดไปได้เลย',
+              lat: 25.0478,
+              lng: 121.5170,
+              mapQuery: 'Taipei Main Station'
+            },
+            {
+              id: 'd4_3',
+              order: 3,
+              time: 'บ่าย · 14:15 น.',
+              title: 'CHECK inn Select Sanchong Waterfront (ฝากกระเป๋า)',
+              chinese: '雀客藏居 新北三重水漾',
+              transit: 'Airport MRT Commuter 1 สถานี (15-20 นาทีรวมเดิน)',
+              fare: '~NT$30 (แตะ EasyCard)',
+              bullets: [
+                'เดินเชื่อมไปสถานี Airport MRT Taipei Main Station (A1) ขึ้นขบวน Commuter (สายสีน้ำเงิน) นั่งเพียง 1 สถานีลงสถานี Sanchong (A2) แล้วเดินเข้าโรงแรมเพื่อฝากกระเป๋า'
+              ],
+              tip: 'แผนสำรอง: หากถึง Taipei Main Station หลัง 14:30 น. แนะนำฝากกระเป๋าในล็อกเกอร์สถานีแล้วไปตั้นสุ่ยเลย เพื่อให้ไปทันพระอาทิตย์ตก',
+              lat: 25.0558,
+              lng: 121.4827,
+              mapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront'
+            },
+            {
+              id: 'd4_4',
+              order: 4,
+              time: 'เย็น · 15:30 – 17:30 น.',
+              title: 'ถนนโบราณตั้นสุ่ย & ร้านอาเก่ยเจย์โจว',
+              chinese: '淡水老街文化阿給',
+              transit: 'MRT สายสีส้ม (Minquan W. Rd.) → สายสีแดงสุดสาย (45-55 นาที)',
+              fare: '~NT$45-50 (EasyCard) · เซตเจย์โจว NT$130 (เงินสดเท่านั้น)',
+              bullets: [
+                'ขึ้น MRT สายสีส้มที่สถานี Sanchong ไปลง Minquan W. Rd. เปลี่ยนเป็นสายสีแดง (Red Line) นั่งยาวสุดสายลงสถานี Tamsui',
+                'เดินเข้าถนนโบราณตั้นสุ่ย (~10 นาทีทางราบ) ไปร้าน 淡水老街文化阿給 (เลขที่ 138 ถนนจงเจิ้ง · เปิดถึง 20:00 น.) ทาน "เซตเจย์โจว" (อาเก่ย + ซุปลูกชิ้นปลา + ซาลาเปา NT$130)',
+                'เดินออกมารอชมพระอาทิตย์ตกริมแม่น้ำตั้นสุ่ยช่วงประมาณ 17:20 น.'
+              ],
+              tip: 'ร้านอาเก่ยเจย์โจวรับเฉพาะเงินสดเท่านั้น',
+              lat: 25.1714,
+              lng: 121.4388,
+              mapQuery: '淡水老街文化阿給 No 138 Zhongzheng Road Tamsui'
+            },
+            {
+              id: 'd4_5',
+              order: 5,
+              time: 'ค่ำ · 18:30 น. เป็นต้นไป (Optional)',
+              title: 'ตลาดกลางคืนซื่อหลิน (Shilin Night Market)',
+              chinese: '士林夜市',
+              transit: 'MRT สายสีแดง (ลง Jiantan) → เปลี่ยนสายสีส้มที่ Minquan W. Rd.',
+              fare: 'ขากลับ ~NT$45-50 (แตะ EasyCard)',
+              bullets: [
+                'นั่ง MRT สายสีแดงย้อนกลับมาลงสถานี Jiantan แวะเดินเล่นหาของกินที่ตลาดกลางคืนซื่อหลินทางผ่านได้',
+                'จากนั้นลงสถานี Minquan W. Rd. เปลี่ยนเป็นสายสีส้มลงสถานี Sanchong กลับเข้าโรงแรมพักผ่อน'
+              ],
+              lat: 25.0879,
+              lng: 121.5241,
+              mapQuery: 'Shilin Night Market Taipei'
+            }
+          ]
+        },
+
+        {
+          id: 'day5',
+          label: 'Day 5',
+          route: 'Sanchong → สนามบิน TPE → กรุงเทพฯ',
+          summary: 'เก็บตกของฝาก นั่ง Airport MRT ขบวน Commuter ยิงยาวตรงจาก Sanchong (A2) สู่สนามบินเถาหยวน',
+          hotel: 'เดินทางกลับสนามบินสุวรรณภูมิ (BKK)',
+          hotelChinese: '桃園國際機場',
+          hotelMapQuery: 'Taoyuan International Airport',
+          transitDetails: [
+            {
+              from: 'CHECK inn Select Sanchong Waterfront',
+              to: 'สนามบินเถาหยวน (TPE)',
+              mode: 'Airport MRT',
+              duration: '35-45 นาที',
+              fare: '~NT$140-150 (แตะ EasyCard) / ไฟล์ตออก 13:50 น. ถึงสนามบิน ~11:00 น.',
+              steps: [
+                '1. เช็กเอาต์ช่วง 09:45-10:15 น. เดินไปสถานี Airport MRT Sanchong (A2)',
+                '2. ขึ้นรถไฟขบวน Commuter (สายสีน้ำเงิน) ฝั่งมุ่งหน้าสนามบิน ยิงยาวตรงไปลงสถานี Airport Terminal 1 หรือ Terminal 2 ได้เลยโดยไม่ต้องย้อนเข้า Taipei Main Station'
+              ]
+            }
+          ],
+          items: [
+            {
+              id: 'd5_1',
+              order: 1,
+              time: 'เช้า · 09:45 – 10:15 น.',
+              title: 'สถานี Airport MRT Sanchong (A2)',
+              chinese: '機場捷運三重站',
+              transit: 'Airport MRT Commuter สายสีน้ำเงิน (35-45 นาที)',
+              fare: '~NT$140-150 (แตะ EasyCard)',
+              bullets: [
+                'ทานอาหารเช้า เก็บตกของฝากแถวโรงแรม และเช็กเอาต์ช่วง 09:45-10:15 น. เดินไปสถานี Airport MRT Sanchong (A2)',
+                'ขึ้นรถไฟขบวน Commuter (สายสีน้ำเงิน) ฝั่งมุ่งหน้าสนามบิน ยิงยาวตรงไปลงสถานี Airport Terminal 1 หรือ Terminal 2 ได้เลยโดยไม่ต้องย้อนเข้า Taipei Main Station'
+              ],
+              lat: 25.0556,
+              lng: 121.4840,
+              mapQuery: 'Taoyuan Airport MRT Sanchong Station'
+            },
+            {
+              id: 'd5_2',
+              order: 2,
+              time: 'สาย - บ่าย · 11:00 – 13:50 น.',
+              title: 'สนามบินเถาหยวน (TPE) → สุวรรณภูมิ (BKK)',
+              chinese: '桃園國際機場',
+              transit: 'เที่ยวบินตรง 13:50 → 16:45 น.',
+              fare: 'เผื่อเวลา Tax Refund & Duty Free',
+              bullets: [
+                'ถึงสนามบินประมาณ 11:00 น. เช็กอิน ทำเรื่องคืนภาษี (Tax Refund) และช้อปปิ้ง Duty Free',
+                'ไฟล์ตออก 13:50 น. ถึงสนามบินสุวรรณภูมิเวลา 16:45 น. โดยสวัสดิภาพ'
+              ],
+              lat: 25.0797,
+              lng: 121.2342,
+              mapQuery: 'Taoyuan International Airport'
+            }
+          ]
+        }
+      ],
+
+      f4Meta: {
+        location: 'National Chung Cheng University (國立中正大學) เลขที่ 168 Section 1, Daxue Rd, Minxiong Township, Chiayi County',
+        duration: 'เผื่อเวลาเดินเก็บครบทุกจุดประมาณ 2.5 – 3 ชั่วโมง (เดินชิลๆ ถ่ายรูปตามรอยซีรีส์)'
+      },
+
+      f4Spots: [
+        {
+          id: 'f4_1',
+          order: 1,
+          category: 'จุดที่ 1 · ตามรอย F4',
+          name: 'บันไดใหญ่ / อาคารกิจกรรมนักศึกษา (Activity Center)',
+          chinese: '國立中正大學活動中心',
+          scene: 'ฉากเปิดตัวแก๊ง F4 เดินเรียงแถวสุดเท่, ฉากสะพานริมน้ำที่ซานไช่เจอชิงเหอ และมุมบันไดชั้น 2 ของซานไช่กับเต้าหมิงซื่อ',
+          locationDetail: 'อยู่ด้านซ้ายมือไม่ไกลจากประตูทางเข้าหลักของมหาวิทยาลัย เดินถึงเป็นจุดแรก บันไดใหญ่ (Grand Staircase) อยู่ด้านหน้าโถงทางขึ้นตัวอาคาร ส่วนมุมบันไดชั้น 2 ให้ขึ้นบันไดใหญ่แล้วเดินตามระเบียงอาคารไปสุดทาง',
+          hours: 'ถ่ายได้ทั้งมุมช้อนจากด้านล่างและมุมกว้างจากด้านบน',
+          lat: 23.5637,
+          lng: 120.4754,
+          mapQuery: 'National Chung Cheng University Activity Center'
+        },
+        {
+          id: 'f4_2',
+          order: 2,
+          category: 'จุดที่ 2 · ตามรอย F4',
+          name: 'ทะเลสาบหนิงจิ้ง (Tranquil Lake)',
+          chinese: '寧靜湖',
+          scene: 'ฉากซานไช่นั่งทานข้าวกลางวันกับชิงเหอ ก่อนที่เต้าหมิงซื่อจะเดินมาเห็น',
+          locationDetail: 'อยู่ติดกับอาคาร Activity Center ฝั่งซ้ายของถนนทางเข้า เดินเชื่อมต่อกัน 1–2 นาที จุดถ่ายรูปคือทางเดินเลียบขอบสระและสะพานโค้งข้ามน้ำด้านล่างคาเฟ่ริมน้ำ (湖畔咖啡)',
+          hours: 'บรรยากาศร่มรื่น เหมาะแวะถ่ายรูปและพักทานกาแฟ/มื้อเที่ยง',
+          lat: 23.5608,
+          lng: 120.4716,
+          mapQuery: 'Ningjing Lake National Chung Cheng University'
+        },
+        {
+          id: 'f4_3',
+          order: 3,
+          category: 'จุดที่ 3 · ตามรอย F4',
+          name: 'ตึกอธิการบดี (Administration Building)',
+          chinese: '國立中正大學行政大樓 (ฝั่งตะวันตก 西棟 / ฝั่งตะวันออก 東棟)',
+          scene: 'ฉากระเบียงชั้น 3 ที่ซานไช่หลบมาระบายอารมณ์และเจอกับฮัวเจ๋อเล่ยบ่อยครั้ง',
+          locationDetail: 'อยู่ใจกลางมหาวิทยาลัยทางขวามือของถนนสายหลัก อาคารลักษณะเหมือนขั้นบันไดพีระมิดจีน ระเบียงชั้น 3 มองไปทางขวาเห็นลานน้ำพุ มองทางซ้ายเห็นคณะอักษรศาสตร์',
+          hours: 'เป็นอาคารทำงานเจ้าหน้าที่ บางชั้นอาจจำกัดบุคคลภายนอก แนะนำเก็บภาพจากลานด้านหน้าหรือพื้นที่ส่วนกลาง',
+          lat: 23.5618,
+          lng: 120.4737,
+          mapQuery: 'National Chung Cheng University Administration Building'
+        },
+        {
+          id: 'f4_4',
+          order: 4,
+          category: 'จุดที่ 4 · ตามรอย F4',
+          name: 'ลานน้ำพุโรมัน (University Square / Roman Fountain)',
+          chinese: '中正大學羅馬噴水池',
+          scene: 'ฉากพิธีจบการศึกษาของแก๊ง F4 ช่วงเปิดเรื่องภาค 2',
+          locationDetail: 'อยู่สุดถนนสายหลักจื่อจิง (Zijing Blvd.) ถัดขึ้นมาจากตึกอธิการบดี เป็นลานวงกลมใหญ่ล้อมรอบด้วยเสาไฟสไตล์ญี่ปุ่น 12 ต้น',
+          hours: 'น้ำพุเปิดพุ่งทุกๆ ครึ่งชั่วโมง (ตรงเวลาและครึ่งชั่วโมง) ช่วงบ่ายมีแดดมักเห็นรุ้งกินน้ำตรงละอองน้ำพุ',
+          lat: 23.5612,
+          lng: 120.4732,
+          mapQuery: 'National Chung Cheng University Fountain'
+        },
+        {
+          id: 'f4_5',
+          order: 5,
+          category: 'จุดที่ 5 · ตามรอย F4',
+          name: 'ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (CCU Library)',
+          chinese: '國立中正大學圖書館',
+          scene: 'ตู้ล็อกเกอร์หมายเลข 150 ของซานไช่ จุดเริ่มต้นเรื่องราวใบแดง (Red Card) จาก F4 และโซนโรงอาหารชั้นใต้ดินที่ F4 มานั่งรวมตัว',
+          locationDetail: 'อาคารอิฐแดงหลังคาเฉียง ใกล้โซนใจกลางมหาวิทยาลัยไม่ไกลจากลานน้ำพุ เดินลงไปที่ชั้นใต้ดิน (Basement) โซนตู้ล็อกเกอร์ฝากของ',
+          hours: 'เปิด 08:10–21:30 น. มีนักศึกษาอ่านหนังสืออยู่ โปรดเดินและถ่ายรูปอย่างเงียบสงบ',
+          lat: 23.5629,
+          lng: 120.4743,
+          mapQuery: 'National Chung Cheng University Library'
+        },
+        {
+          id: 'f4_6',
+          order: 6,
+          category: 'จุดที่ 6 · ตามรอย F4',
+          name: 'อาคารเรียนรวม (Common Classroom Building)',
+          chinese: '共同教室大樓',
+          scene: 'ฉากโถงทางเดินประโยคคลาสสิกที่ฮัวเจ๋อเล่ยสอนซานไช่ว่า "เมื่อไหร่ที่อยากร้องไห้ ให้ลองทำท่าหกสูง น้ำตาจะได้ไม่ไหล"',
+          locationDetail: 'อยู่ในโซนกลุ่มอาคารเรียนถัดจากหอสมุดและลานกลางมหาวิทยาลัย จุดถ่ายรูปคือโถงทางเดินยาวของตัวอาคาร',
+          hours: 'วันธรรมดามีการเรียนการสอนปกติ ถ่ายรูปเฉพาะบริเวณโถงทางเดินด้านนอกโดยไม่รบกวนนักศึกษา',
+          lat: 23.5620,
+          lng: 120.4758,
+          mapQuery: 'National Chung Cheng University General Classroom Building'
+        },
+        {
+          id: 'f4_7',
+          order: 7,
+          category: 'จุดที่ 7 · ตามรอย F4',
+          name: 'โรงยิม (Gymnasium)',
+          chinese: '國立中正大學體育館',
+          scene: 'ฉากประตูทางเข้าและด้านหน้าโรงเรียนคุณหนูอิงเต๋อ',
+          locationDetail: 'อยู่ฝั่งทิศตะวันออกเฉียงใต้ของมหาวิทยาลัย ห่างจากโซนตึกเรียนพอสมควร (เผื่อเวลาเดิน 10–15 นาที) จุดถ่ายรูปคือด้านหน้าอาคารผนังอิฐสีแดง คานรูปตัว L และเสากลมใหญ่',
+          hours: 'เปิด 08:00–21:00 น. ด้านนอกเดินเข้าไปถ่ายรูปได้ตลอด',
+          lat: 23.5651,
+          lng: 120.4748,
+          mapQuery: 'National Chung Cheng University Gymnasium'
+        },
+        {
+          id: 'f4_8',
+          order: 8,
+          category: 'จุดที่ 8 · ตามรอย F4',
+          name: 'ถนนที่มีต้นไม้สองข้างทาง (ถนนซิวเต๋อ / ถนนวงแหวนรอบนอก)',
+          chinese: '修德路 (中正外環道)',
+          scene: 'ฉากซานไช่ขี่มอเตอร์ไซค์มาเรียนที่อิงเต๋อทุกวัน',
+          locationDetail: 'ถนนโค้งโอบล้อมรอบรั้วมหาวิทยาลัยที่มีต้นไม้ใหญ่เรียงรายตลอดสองข้างทาง แวะถ่ายรูปริมทางเท้าก่อนเดินกลับออกไปหน้าประตูหลัก',
+          hours: 'ระวังรถที่สัญจรผ่านไปมาขณะถ่ายรูป',
+          lat: 23.5646,
+          lng: 120.4705,
+          mapQuery: '修德路 國立中正大學'
+        },
+        {
+          id: 'f4_9',
+          order: 9,
+          category: 'จุดพัก / มื้อเที่ยงใน ม.',
+          name: 'คาเฟ่ริมทะเลสาบหนิงจิ้ง',
+          chinese: '湖畔咖啡',
+          scene: 'ร้านอาหารและคาเฟ่บรรยากาศร่มรื่นริมทะเลสาบหนิงจิ้ง เหนือสะพานโค้งข้ามน้ำ',
+          locationDetail: 'อยู่ติดกับทะเลสาบหนิงจิ้ง ใกล้กับอาคาร Activity Center เดินแวะพักเหนื่อยและทานมื้อเที่ยงได้สะดวก',
+          hours: 'เหมาะแวะพักทานกาแฟหรือมื้อเที่ยงในมหาวิทยาลัย',
+          lat: 23.5604,
+          lng: 120.4721,
+          mapQuery: '湖畔咖啡 國立中正大學'
+        },
+        {
+          id: 'f4_10',
+          order: 10,
+          category: 'มื้อเที่ยงหน้า ม.',
+          name: 'ก๋วยเตี๋ยวเนื้อถนนเสินหนง (โซนหน้า ม.)',
+          chinese: '中正大四喜牛肉麵',
+          scene: 'ร้านก๋วยเตี๋ยวเนื้อชื่อดังโซนถนนเสินหนงหน้า ม.จงเจิ้ง (ยังมีร้านข้าวหน้าญี่ปุ่นและอาหารท้องถิ่นอีกหลายร้าน)',
+          locationDetail: 'อยู่โซนถนนเสินหนงด้านหน้ามหาวิทยาลัย เดินออกไปหาของกินก่อนหรือหลังเดินเก็บจุดถ่ายรูปได้',
+          hours: 'แนะนำพกเงินสดสำหรับร้านอาหารท้องถิ่นหน้ามหาวิทยาลัย',
+          lat: 23.5567,
+          lng: 120.4723,
+          mapQuery: '中正大四喜牛肉麵'
+        }
+      ]
+    };
+
+    // ==================== STATE & LEAFLET MAP ====================
+    let activeTab = 'overview';
+    let map = null;
+    let markersLayer = null;
+    let routeLayer = null;
+    let markerRegistry = {};
+    let currentBounds = null;
+    let activePinId = null;
+
+    /**
+     * Initialize Leaflet map with bright, clean CartoDB Voyager tiles
+     */
+    function initMap() {
+      try {
+        map = L.map('tripMap', {
+          zoomControl: true,
+          scrollWheelZoom: true
+        }).setView([24.25, 120.95], 7);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          subdomains: 'abcd',
+          maxZoom: 19
+        }).addTo(map);
+
+        routeLayer = L.layerGroup().addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+      } catch (err) {
+        console.error('Map failed to load:', err);
+      }
+    }
+
+    /**
+     * Generate direct Google Maps Turn-by-Turn Navigation URL
+     */
+    function getGoogleMapsUrl(query, lat, lng) {
+      if (query) {
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+      }
+      return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+    }
+
+    /**
+     * Create custom circular numbered pin
+     */
+    function createPinIcon(label, colorHex, isActive = false) {
+      return L.divIcon({
+        className: 'custom-div-icon',
+        html: `<div class="map-pin ${isActive ? 'map-pin-active' : ''}" style="background-color: ${colorHex};">${label}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    /**
+     * Render markers and dashed route line for the currently active tab
+     */
+    function updateMapForTab(tabId) {
+      if (!map || !markersLayer || !routeLayer) return;
+
+      markersLayer.clearLayers();
+      routeLayer.clearLayers();
+      markerRegistry = {};
+      activePinId = null;
+
+      let pins = [];
+      let title = 'แผนที่เส้นทาง';
+      let subtitle = 'คลิกหมุดเพื่อดูตำแหน่งและเปิดนำทาง Google Maps';
+      const lineColor = THEME[tabId]?.hex || THEME.overview.hex;
+
+      if (tabId === 'overview') {
+        title = 'แผนที่ภาพรวมทั่วไต้หวัน (Day 1 – Day 5)';
+        subtitle = 'หมุดไฮไลต์หลักตลอดทั้ง 5 วัน';
+        pins = [
+          { id: 'ov_1', label: 'D1', color: THEME.day1.hex, title: 'Day 1 · ย่านซินอี้ & Taipei 101', chinese: '台北101 / 信義區', desc: 'Park Taipei Hotel · Uni-ustyle · Fubon Art · ATT 4 FUN · Taipei 101', lat: 25.0339, lng: 121.5645, mapQuery: 'Taipei 101 Shopping Center' },
+          { id: 'ov_2', label: 'D2', color: THEME.day2.hex, title: 'Day 2 · ม.จงเจิ้ง (เจียอี้)', chinese: '國立中正大學', desc: 'นั่ง THSR ไปตามรอย F4 ที่โรงเรียนอิงเต๋อ', lat: 23.5622, lng: 120.4730, mapQuery: 'National Chung Cheng University Chiayi' },
+          { id: 'ov_3', label: 'D2', color: THEME.day2.hex, title: 'Day 2 · ที่พักสถานีรถไฟไทจง', chinese: '新驛旅店 台中車站店', desc: 'CityInn Hotel Plus Taichung Station Branch', lat: 24.1353, lng: 120.6881, mapQuery: 'CityInn Hotel Plus Taichung Station Branch' },
+          { id: 'ov_4', label: 'D3', color: THEME.day3.hex, title: 'Day 3 · ทะเลสาบสุริยันจันทรา', chinese: '日月潭', desc: 'Shui Sha Lian Hotel · ล่องเรือ · กระเช้า · ปั่นจักรยาน Xiangshan', lat: 23.8648, lng: 120.9135, mapQuery: 'Shuishe Pier Sun Moon Lake' },
+          { id: 'ov_5', label: 'D4', color: THEME.day4.hex, title: 'Day 4 · ถนนโบราณตั้นสุ่ย', chinese: '淡水老街文化阿給', desc: 'ทานอาเก่ยเจย์โจว & ชมพระอาทิตย์ตกริมแม่น้ำ', lat: 25.1714, lng: 121.4388, mapQuery: '淡水老街文化阿給 No 138 Zhongzheng Road Tamsui' },
+          { id: 'ov_6', label: 'D4', color: THEME.day4.hex, title: 'Day 4 · ที่พักย่านซานฉง (A2)', chinese: '雀客藏居 新北三重水漾', desc: 'CHECK inn Select New Taipei Sanchong Waterfront', lat: 25.0558, lng: 121.4827, mapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront' },
+          { id: 'ov_7', label: 'D5', color: THEME.day5.hex, title: 'Day 5 · สนามบินเถาหยวน (TPE)', chinese: '桃園國際機場', desc: 'นั่ง Airport MRT จาก Sanchong (A2) ยิงยาวสู่สนามบิน', lat: 25.0797, lng: 121.2342, mapQuery: 'Taoyuan International Airport' }
+        ];
+      } else if (tabId === 'f4') {
+        title = 'แผนที่ตามรอย F4 ใน ม.จงเจิ้ง (CCU)';
+        subtitle = 'ปักหมุดครบทั้ง 8 จุดตามรอยซีรีส์ + 2 จุดมื้อเที่ยง';
+        pins = TRIP_DATA.f4Spots.map(s => ({
+          id: s.id,
+          label: String(s.order),
+          color: THEME.f4.hex,
+          title: `${s.order}. ${s.name}`,
+          chinese: s.chinese,
+          desc: s.scene,
+          lat: s.lat,
+          lng: s.lng,
+          mapQuery: s.mapQuery
+        }));
+      } else {
+        const dayObj = TRIP_DATA.days.find(d => d.id === tabId);
+        if (dayObj) {
+          title = `แผนที่ ${dayObj.label} · ${dayObj.route}`;
+          subtitle = 'ลำดับหมุดเรียงตามเส้นทางตลอดวัน';
+          pins = dayObj.items.map(item => ({
+            id: item.id,
+            label: String(item.order),
+            color: lineColor,
+            title: `${item.order}. ${item.title}`,
+            chinese: item.chinese || '',
+            desc: `${item.time} · ${item.transit}`,
+            lat: item.lat,
+            lng: item.lng,
+            mapQuery: item.mapQuery
+          }));
+        }
+      }
+
+      document.getElementById('mapTitle').textContent = title;
+      document.getElementById('mapSubtitle').textContent = subtitle;
+      document.getElementById('mapPinCount').textContent = `ปักหมุดทั้งหมด ${pins.length} จุด`;
+
+      const latLngs = [];
+
+      pins.forEach(pin => {
+        latLngs.push([pin.lat, pin.lng]);
+        const navUrl = getGoogleMapsUrl(pin.mapQuery, pin.lat, pin.lng);
+
+        const popupHtml = `
+          <div class="space-y-1.5">
+            <div class="font-bold text-stone-900 text-sm leading-snug">${pin.title}</div>
+            ${pin.chinese ? `<div class="text-xs text-stone-400 font-medium">${pin.chinese}</div>` : ''}
+            <div class="text-xs text-stone-600 leading-relaxed">${pin.desc}</div>
+            <div class="pt-2">
+              <a
+                href="${navUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nav-btn-white w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white transition hover:opacity-90 shadow-sm"
+                style="background-color: ${pin.color}; color: #ffffff !important;"
+              >
+                ${ICONS.nav}
+                <span>นำทางใน Google Maps</span>
+              </a>
+            </div>
+          </div>
+        `;
+
+        const marker = L.marker([pin.lat, pin.lng], {
+          icon: createPinIcon(pin.label, pin.color)
+        })
+          .bindPopup(popupHtml)
+          .addTo(markersLayer);
+
+        marker.pinMeta = pin;
+        markerRegistry[pin.id] = marker;
+      });
+
+      if (latLngs.length > 1) {
+        L.polyline(latLngs, {
+          color: lineColor,
+          weight: 3,
+          opacity: 0.55,
+          dashArray: '6, 8'
+        }).addTo(routeLayer);
+      }
+
+      if (latLngs.length > 0) {
+        currentBounds = L.latLngBounds(latLngs);
+        map.fitBounds(currentBounds, { padding: [44, 44], maxZoom: tabId === 'f4' ? 16 : 15 });
+      }
+    }
+
+    /**
+     * Fly to and open popup for a specific pin
+     */
+    function focusPinOnMap(pinId) {
+      const marker = markerRegistry[pinId];
+      if (!marker || !map) return;
+
+      if (activePinId && markerRegistry[activePinId]) {
+        const prev = markerRegistry[activePinId];
+        prev.setIcon(createPinIcon(prev.pinMeta.label, prev.pinMeta.color, false));
+      }
+
+      activePinId = pinId;
+      marker.setIcon(createPinIcon(marker.pinMeta.label, marker.pinMeta.color, true));
+
+      const targetZoom = activeTab === 'f4' ? 17 : 15;
+      map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), targetZoom), { duration: 0.6 });
+      marker.openPopup();
+
+      if (window.innerWidth < 1024) {
+        document.getElementById('tripMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function fitCurrentMapBounds() {
+      if (map && currentBounds) {
+        map.fitBounds(currentBounds, { padding: [44, 44], maxZoom: activeTab === 'f4' ? 16 : 15 });
+      }
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Copy text using execCommand('copy') for reliable iframe support
+     */
+    function copyText(text) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(`คัดลอก "${text}" แล้ว`);
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกข้อความได้');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMsg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    // ==================== TAB & VIEW RENDERING ====================
+    function switchTab(tabId) {
+      activeTab = tabId;
+      renderNavTabs();
+      renderMainContent();
+      updateMapForTab(tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavTabs() {
+      const container = document.getElementById('navTabs');
+      if (!container) return;
+
+      const tabs = [
+        { id: 'overview', label: 'ภาพรวมทริป' },
+        ...TRIP_DATA.days.map(d => ({ id: d.id, label: d.label })),
+        { id: 'f4', label: 'ตามรอย F4 (CCU)' }
+      ];
+
+      container.innerHTML = tabs.map(tab => {
+        const isActive = activeTab === tab.id;
+        const t = THEME[tab.id] || THEME.overview;
+        return `
+          <button
+            onclick="switchTab('${tab.id}')"
+            role="tab"
+            aria-selected="${isActive}"
+            class="shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              isActive
+                ? `${t.solid} text-white shadow-sm`
+                : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMainContent() {
+      const container = document.getElementById('mainContent');
+      if (!container) return;
+
+      if (activeTab === 'overview') {
+        container.innerHTML = renderOverviewView();
+      } else if (activeTab === 'f4') {
+        container.innerHTML = renderF4View();
+      } else {
+        const dayObj = TRIP_DATA.days.find(d => d.id === activeTab);
+        if (dayObj) container.innerHTML = renderDayView(dayObj);
+      }
+    }
+
+    /**
+     * Overview View
+     */
+    function renderOverviewView() {
+      const dayCards = TRIP_DATA.days.map(d => {
+        const t = THEME[d.id];
+        return `
+          <button
+            onclick="switchTab('${d.id}')"
+            class="w-full text-left group bg-white rounded-2xl p-5 border border-stone-200/80 hover:border-stone-300 shadow-sm hover:shadow transition-all"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${t.softBg} ${t.softText} border ${t.border}">
+                ${d.label}
+              </span>
+              <span class="text-xs font-medium text-stone-400 group-hover:text-stone-800 transition">
+                เปิดแผน & แผนที่ →
+              </span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">${d.route}</h3>
+            <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${d.summary}</p>
+            <div class="mt-3.5 pt-3 border-t border-stone-100 text-xs text-stone-500 flex items-center gap-1.5">
+              <span class="text-stone-400">${ICONS.hotel}</span>
+              <span class="truncate">${d.hotel}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const tipsHtml = TRIP_DATA.keyTips.map(tip => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70">
+              ${tip.tag}
+            </span>
+            <h4 class="font-semibold text-sm text-stone-900">${tip.title}</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${tip.detail}</p>
+        </div>
+      `).join('');
+
+      const hotelsHtml = TRIP_DATA.accommodations.map(h => {
+        const navUrl = getGoogleMapsUrl(h.mapQuery, h.lat, h.lng);
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold text-teal-700">${h.night}</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600">${h.area}</span>
+              </div>
+              <h4 class="font-bold text-stone-900 text-sm">${h.name}</h4>
+              <p class="text-xs text-stone-400 mt-0.5">${h.chinese}</p>
+              <p class="text-xs text-stone-600 mt-2 leading-relaxed">${h.note}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-stone-100">
+              <a
+                href="${navUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shadow-sm"
+              >
+                ${ICONS.nav} นำทาง Google Maps
+              </a>
+              <button
+                onclick="copyText('${escapeJs(h.chinese)}')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/80 transition"
+              >
+                ${ICONS.copy} คัดลอกชื่อจีน
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-8 animate-view">
+          <!-- 5-Day Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="text-base font-bold text-stone-900">เส้นทางทั้ง 5 วัน (Day 1 – Day 5)</h2>
+              <button
+                onclick="switchTab('f4')"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/80 hover:bg-sky-100 transition"
+              >
+                ${ICONS.film} คู่มือตามรอย F4
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${dayCards}
+            </div>
+          </div>
+
+          <!-- Key Tips -->
+          <div>
+            <h2 class="text-base font-bold text-stone-900 mb-3.5">ข้อควรจำและทริคเดินทางสำคัญ</h2>
+            <div class="space-y-3">
+              ${tipsHtml}
+            </div>
+          </div>
+
+          <!-- Accommodations -->
+          <div>
+            <h2 class="text-base font-bold text-stone-900 mb-3.5">ที่พักทั้ง 4 คืน</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${hotelsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Individual Day View (Day 1 – Day 5)
+     */
+    function renderDayView(day) {
+      const t = THEME[day.id];
+      const idx = TRIP_DATA.days.findIndex(d => d.id === day.id);
+      const prevDay = idx > 0 ? TRIP_DATA.days[idx - 1] : null;
+      const nextDay = idx < TRIP_DATA.days.length - 1 ? TRIP_DATA.days[idx + 1] : null;
+
+      const stopsHtml = day.items.map(item => {
+        const navUrl = getGoogleMapsUrl(item.mapQuery, item.lat, item.lng);
+        const bulletsHtml = item.bullets.map(b => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${t.hex};"></span>
+            <span>${b}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-stone-300 transition">
+            <!-- Top Row -->
+            <div class="flex items-start gap-3.5">
+              <button
+                onclick="focusPinOnMap('${item.id}')"
+                title="แสดงหมุดบนแผนที่"
+                class="shrink-0 w-8 h-8 rounded-full text-white font-bold text-xs flex items-center justify-center shadow-sm hover:scale-105 transition"
+                style="background-color: ${t.hex};"
+              >
+                ${item.order}
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full ${t.softBg} ${t.softText}">
+                    ${ICONS.clock} ${item.time}
+                  </span>
+                  <span class="text-xs text-stone-500 font-medium">
+                    ${item.transit}
+                  </span>
+                  ${item.fare ? `
+                    <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+                      ${ICONS.ticket} ${item.fare}
+                    </span>
+                  ` : ''}
+                </div>
+
+                <h3
+                  onclick="focusPinOnMap('${item.id}')"
+                  class="text-base font-bold text-stone-900 cursor-pointer hover:underline decoration-stone-300 underline-offset-4"
+                >
+                  ${item.title}
+                </h3>
+                ${item.chinese ? `<p class="text-xs text-stone-400 mt-0.5">${item.chinese}</p>` : ''}
+              </div>
+            </div>
+
+            <!-- Activity Details -->
+            <ul class="mt-3.5 space-y-1.5 pl-1">
+              ${bulletsHtml}
+            </ul>
+
+            <!-- Tip Box -->
+            ${item.tip ? `
+              <div class="mt-3.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/60 text-xs text-amber-900 leading-relaxed flex items-start gap-2">
+                <span class="shrink-0 text-amber-600 mt-0.5">${ICONS.info}</span>
+                <span>${item.tip}</span>
+              </div>
+            ` : ''}
+
+            <!-- Action Bar -->
+            <div class="mt-4 pt-3.5 border-t border-stone-100 flex flex-wrap items-center gap-2">
+              <a
+                href="${navUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white hover:opacity-90 transition shadow-sm"
+                style="background-color: ${t.hex};"
+              >
+                ${ICONS.nav} นำทาง Google Maps
+              </a>
+
+              <button
+                onclick="focusPinOnMap('${item.id}')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200/80 transition"
+              >
+                ${ICONS.pin} ดูหมุดบนแผนที่
+              </button>
+
+              ${item.chinese ? `
+                <button
+                  onclick="copyText('${escapeJs(item.chinese)}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:bg-stone-50 transition"
+                >
+                  ${ICONS.copy} คัดลอกชื่อจีน
+                </button>
+              ` : ''}
+
+              ${item.actionF4 ? `
+                <button
+                  onclick="switchTab('f4')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition"
+                >
+                  ${ICONS.film} เปิดคู่มือ & แผนที่ 8 จุดใน ม.จงเจิ้ง
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const transitDetailCards = day.transitDetails.map((leg, i) => `
+        <div class="rounded-2xl p-4 bg-stone-50/80 border border-stone-200/70 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 w-5 h-5 rounded-full text-white text-[11px] font-bold flex items-center justify-center" style="background-color: ${t.hex};">
+                ${i + 1}
+              </span>
+              <h4 class="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
+                ${leg.from} <span class="text-stone-400 font-normal mx-1">→</span> ${leg.to}
+              </h4>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${t.softBg} ${t.softText} border ${t.border}">
+              ${ICONS.train} ${leg.mode}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white border border-stone-200/80 text-stone-700 font-medium">
+              ${ICONS.clock} ${leg.duration}
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white border border-stone-200/80 text-stone-700 font-medium">
+              ${ICONS.ticket} ${leg.fare}
+            </span>
+          </div>
+
+          <div class="space-y-1 pt-1 text-xs sm:text-sm text-stone-700 leading-relaxed">
+            ${leg.steps.map(step => `<p>${step}</p>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="space-y-5 animate-view">
+          <!-- Day Header -->
+          <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="px-3 py-1 rounded-full text-white text-xs font-bold shadow-sm" style="background-color: ${t.hex};">
+                ${day.label}
+              </span>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900">${day.route}</h2>
+            </div>
+            <p class="text-sm text-stone-500 leading-relaxed">${day.summary}</p>
+
+            <div class="mt-4 pt-3.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 font-medium text-stone-700">
+                <span class="text-stone-400">${ICONS.hotel}</span>
+                ที่พัก: ${day.hotel}
+              </span>
+              <a
+                href="${getGoogleMapsUrl(day.hotelMapQuery)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold text-white hover:opacity-90 transition shadow-sm"
+                style="background-color: ${t.hex};"
+              >
+                ${ICONS.nav} นำทางไปที่พัก
+              </a>
+            </div>
+          </div>
+
+          <!-- Stops Timeline -->
+          <div class="space-y-3.5">
+            ${stopsHtml}
+          </div>
+
+          <!-- Full Unabridged Transit & Fare Guide -->
+          <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div>
+                <h3 class="text-sm font-bold text-stone-900">
+                  รายละเอียดการเดินทางทีละขั้น (${day.label})
+                </h3>
+                <p class="text-xs text-stone-500 mt-0.5">
+                  ข้อมูลสายรถไฟฟ้า รถบัส เวลาเดินทาง และค่าโดยสารครบถ้วน
+                </p>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${t.softBg} ${t.softText}">
+                ${day.transitDetails.length} ช่วงการเดินทาง
+              </span>
+            </div>
+            <div class="space-y-3">
+              ${transitDetailCards}
+            </div>
+          </div>
+
+          <!-- Prev / Next Day Switcher -->
+          <div class="flex items-center justify-between gap-3 pt-1">
+            ${prevDay ? `
+              <button
+                onclick="switchTab('${prevDay.id}')"
+                class="px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-50 transition shadow-sm"
+              >
+                ← ${prevDay.label}
+              </button>
+            ` : '<div></div>'}
+
+            ${nextDay ? `
+              <button
+                onclick="switchTab('${nextDay.id}')"
+                class="px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-medium hover:opacity-90 transition shadow-sm"
+                style="background-color: ${THEME[nextDay.id].hex};"
+              >
+                ${nextDay.label} →
+              </button>
+            ` : `
+              <button
+                onclick="switchTab('overview')"
+                class="px-4 py-2.5 rounded-2xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:opacity-90 transition shadow-sm"
+              >
+                กลับหน้าภาพรวม
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * F4 CCU Filming Spots View (Complete Unabridged 8 Spots + 2 Dining Spots)
+     */
+    function renderF4View() {
+      const t = THEME.f4;
+      const spotsHtml = TRIP_DATA.f4Spots.map(spot => {
+        const navUrl = getGoogleMapsUrl(spot.mapQuery, spot.lat, spot.lng);
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm hover:border-sky-300 transition">
+            <div class="flex items-start gap-3.5">
+              <button
+                onclick="focusPinOnMap('${spot.id}')"
+                class="shrink-0 w-7 h-7 rounded-full text-white text-xs font-bold flex items-center justify-center shadow-sm hover:scale-105 transition"
+                style="background-color: ${t.hex};"
+              >
+                ${spot.order}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-[11px] font-semibold ${t.softText} ${t.softBg} px-2.5 py-0.5 rounded-full border ${t.border}">
+                    ${spot.category}
+                  </span>
+                </div>
+                <h3
+                  onclick="focusPinOnMap('${spot.id}')"
+                  class="font-bold text-stone-900 text-sm sm:text-base cursor-pointer hover:underline decoration-stone-300 underline-offset-4"
+                >
+                  ${spot.name}
+                </h3>
+                <p class="text-xs text-stone-500 font-medium mt-0.5">${spot.chinese}</p>
+
+                <div class="mt-3 space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  <div class="p-2.5 rounded-xl bg-sky-50/60 border border-sky-100">
+                    <span class="font-semibold text-sky-900">ฉากในซีรีส์:</span> ${spot.scene}
+                  </div>
+                  <div>
+                    <span class="font-semibold text-stone-900">ตำแหน่ง / จุดถ่ายรูปไฮไลต์:</span> ${spot.locationDetail}
+                  </div>
+                  <div class="text-xs text-amber-900 bg-amber-50/70 border border-amber-200/60 rounded-xl p-2.5">
+                    <span class="font-semibold">ข้อแนะนำ / เวลาเปิดทำการ:</span> ${spot.hours}
+                  </div>
+                </div>
+
+                <div class="mt-3.5 flex flex-wrap gap-2">
+                  <a
+                    href="${navUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white hover:opacity-90 transition shadow-sm"
+                    style="background-color: ${t.hex};"
+                  >
+                    ${ICONS.nav} นำทาง Google Maps
+                  </a>
+                  <button
+                    onclick="focusPinOnMap('${spot.id}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200/80 transition"
+                  >
+                    ${ICONS.pin} ดูหมุด
+                  </button>
+                  <button
+                    onclick="copyText('${escapeJs(spot.chinese)}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:bg-stone-50 transition"
+                  >
+                    ${ICONS.copy} คัดลอกชื่อจีน
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-4 animate-view">
+          <div class="bg-white rounded-2xl p-5 border border-sky-200/80 shadow-sm space-y-3">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold mb-2">
+                Meteor Garden 2001 · Day 2 (เจียอี้)
+              </span>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+                คู่มือตามรอยซีรีส์ F4 ใน ม.จงเจิ้ง (CCU)
+              </h2>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm text-stone-600 bg-stone-50 rounded-xl p-3.5 border border-stone-200/70 leading-relaxed">
+              <div><span class="font-semibold text-stone-900">ที่ตั้งมหาวิทยาลัย:</span> ${TRIP_DATA.f4Meta.location}</div>
+              <div><span class="font-semibold text-stone-900">เวลาที่แนะนำในการเดินชม:</span> ${TRIP_DATA.f4Meta.duration}</div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a
+                href="${getGoogleMapsUrl('National Chung Cheng University Chiayi')}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white hover:opacity-90 transition shadow-sm"
+                style="background-color: ${t.hex};"
+              >
+                ${ICONS.nav} นำทางไปประตูหน้า ม.จงเจิ้ง
+              </a>
+              <button
+                onclick="copyText('國立中正大學')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:bg-stone-50 transition"
+              >
+                ${ICONS.copy} คัดลอกชื่อ ม.ภาษาจีน
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${spotsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== BOOTSTRAP ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      renderNavTabs();
+      renderMainContent();
+      updateMapForTab(activeTab);
+    });
+  </script>
+</body>
+</html>
