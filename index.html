@@ -200,7 +200,7 @@
                 แผนที่เส้นทาง
               </h2>
               <p id="mapSubtitle" class="text-sm text-stone-600 truncate mt-0.5">
-                คลิกที่หมุดหรือการ์ดเพื่อดูตำแหน่งและนำทาง
+                คลิกที่หมุดหรือการ์ดเพื่อดูตำแหน่งและเปิดดูใน Google Maps
               </p>
             </div>
             <button
@@ -219,7 +219,7 @@
           <!-- Map Footer -->
           <div class="px-4 py-3 bg-stone-50/70 border-t border-stone-100 flex items-center justify-between gap-2 text-sm text-stone-600">
             <span id="mapPinCount" class="font-medium">0 หมุด</span>
-            <span>แตะหมุดเพื่อเปิดนำทาง Google Maps</span>
+            <span>แตะหมุดเพื่อเปิดดูสถานที่ใน Google Maps</span>
           </div>
         </div>
       </section>
@@ -238,17 +238,6 @@
       Have A Nice Trip ✨
     </div>
   </footer>
-
-  <!-- ==================== COPY TOAST ==================== -->
-  <div
-    id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
-  >
-    <div class="flex items-center gap-2 px-5 py-3 rounded-full bg-stone-900 text-white text-sm sm:text-base font-medium shadow-lg">
-      <svg class="w-4 h-4 text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      <span id="toastMsg">คัดลอกแล้ว</span>
-    </div>
-  </div>
 
   <!-- ==================== DATA & APPLICATION LOGIC ==================== -->
   <script>
@@ -270,9 +259,8 @@
      * Inline SVG Icons (Clean minimalist strokes)
      */
     const ICONS = {
-      nav: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
+      map: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`,
       pin: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-      copy: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
       hotel: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>`,
       clock: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
       info: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
@@ -296,7 +284,7 @@
           note: 'ติด MRT สายสีแดง สถานี Daan เดินทางเข้าย่านซินอี้และ Taipei Main Station สะดวกมาก',
           lat: 25.0329,
           lng: 121.5435,
-          mapQuery: 'Park Taipei Hotel Daan Taipei'
+          mapQuery: '台北美侖大飯店 台北市大安區復興南路一段317號'
         },
         {
           id: 'hotel_2',
@@ -307,7 +295,7 @@
           note: 'อยู่ฝั่งด้านหลังสถานีรถไฟไทจง (ถนน Fuxing) เช้า Day 3 เดินลอดใต้สถานีข้ามมาขึ้นรถบัสสาย 6670 ได้เลย',
           lat: 24.1353,
           lng: 120.6881,
-          mapQuery: 'CityInn Hotel Plus Taichung Station Branch'
+          mapQuery: '新驛旅店台中車站店 台中市東區復興路四段133號'
         },
         {
           id: 'hotel_3',
@@ -318,7 +306,7 @@
           note: 'ติดท่าเรือ Shuishe ฝากกระเป๋าและลงเรือล่องทะเลสาบจากหน้าโรงแรมได้ทันที (~5 นาทีจาก Shuishe Visitor Center)',
           lat: 23.8648,
           lng: 120.9135,
-          mapQuery: 'Shui Sha Lian Hotel Sun Moon Lake'
+          mapQuery: '碼頭水沙連大飯店 南投縣魚池鄉名勝街5號'
         },
         {
           id: 'hotel_4',
@@ -329,7 +317,7 @@
           note: 'ใกล้ Airport MRT สถานี Sanchong (A2) เช้า Day 5 นั่งขบวน Commuter ยิงยาวตรงไปสนามบินเถาหยวนได้เลย',
           lat: 25.0558,
           lng: 121.4827,
-          mapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront'
+          mapQuery: '雀客藏居新北三重水漾 新北市三重區捷運路77號'
         }
       ],
 
@@ -364,7 +352,7 @@
           summary: 'บินตรงสู่สนามบินเถาหยวน แลกตั๋ว THSR เข้าที่พักย่านต้าอัน และเดินไล่เก็บแลนด์มาร์กย่านซินอี้–Taipei 101 ยามค่ำคืน',
           hotel: 'Park Taipei Hotel (Daan)',
           hotelChinese: '台北美侖大飯店',
-          hotelMapQuery: 'Park Taipei Hotel Daan Taipei',
+          hotelMapQuery: '台北美侖大飯店 台北市大安區復興南路一段317號',
           transitDetails: [
             {
               from: 'สนามบินเถาหยวน (TPE)',
@@ -430,7 +418,7 @@
               ],
               lat: 25.0797,
               lng: 121.2342,
-              mapQuery: 'Taoyuan International Airport'
+              mapQuery: '臺灣桃園國際機場'
             },
             {
               id: 'd1_2',
@@ -447,7 +435,7 @@
               ],
               lat: 25.0478,
               lng: 121.5170,
-              mapQuery: 'Taipei Main Station'
+              mapQuery: '台北車站'
             },
             {
               id: 'd1_3',
@@ -463,7 +451,7 @@
               ],
               lat: 25.0329,
               lng: 121.5435,
-              mapQuery: 'Park Taipei Hotel Daan Taipei'
+              mapQuery: '台北美侖大飯店 台北市大安區復興南路一段317號'
             },
             {
               id: 'd1_4',
@@ -478,7 +466,7 @@
               ],
               lat: 25.0405,
               lng: 121.5656,
-              mapQuery: 'Uni-President Department Store Taipei'
+              mapQuery: '統一時代百貨台北店 台北市信義區忠孝東路五段8號'
             },
             {
               id: 'd1_5',
@@ -494,7 +482,7 @@
               ],
               lat: 25.0384,
               lng: 121.5698,
-              mapQuery: 'Fubon Art Museum Taipei'
+              mapQuery: '富邦美術館 台北市信義區松高路79號'
             },
             {
               id: 'd1_6',
@@ -510,7 +498,7 @@
               ],
               lat: 25.0354,
               lng: 121.5662,
-              mapQuery: 'ATT 4 FUN Xinyi Store Taipei'
+              mapQuery: 'ATT 4 FUN 信義店 台北市信義區松壽路12號'
             },
             {
               id: 'd1_7',
@@ -527,7 +515,7 @@
               ],
               lat: 25.0339,
               lng: 121.5645,
-              mapQuery: 'Taipei 101 Shopping Center'
+              mapQuery: '台北101購物中心'
             }
           ]
         },
@@ -539,7 +527,7 @@
           summary: 'นั่ง THSR สู่เจียอี้ ตามรอยซีรีส์ F4 ที่โรงเรียนอิงเต๋อ (ม.จงเจิ้ง) ครบทุกจุด แล้วนั่ง THSR ต่อเข้าเมืองไทจง',
           hotel: 'CityInn Hotel Plus Taichung Station Branch',
           hotelChinese: '新驛旅店 台中車站店',
-          hotelMapQuery: 'CityInn Hotel Plus Taichung Station Branch',
+          hotelMapQuery: '新驛旅店台中車站店 台中市東區復興路四段133號',
           transitDetails: [
             {
               from: 'Park Taipei Hotel',
@@ -623,7 +611,7 @@
               ],
               lat: 23.4596,
               lng: 120.3232,
-              mapQuery: 'THSR Chiayi Station'
+              mapQuery: '高鐵嘉義站'
             },
             {
               id: 'd2_2',
@@ -635,14 +623,14 @@
               fare: '~NT$650-850/เที่ยว (เงินสดหรือผ่านแอป)',
               bullets: [
                 'นั่งแท็กซี่จากคิวหน้าสถานี THSR เจียอี้ หรือเรียก Uber / 55688 (~25-30 นาที) ไปส่งประตูหน้ามหาวิทยาลัย (CCU Main Gate) ตามรอยซีรีส์ "รักใสๆ หัวใจ 4 ดวง" (Meteor Garden 2001)',
-                'ไฮไลต์จุดถ่ายรูป: บันไดใหญ่ Activity Center (F4 เปิดตัว), ทะเลสาบหนิงจิ้ง, ตึกอธิการบดี, ลานน้ำพุโรมัน (ฉากจบการศึกษาภาค 2), ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (ซานไช่), อาคารเรียนรวม (ฉากหกสูง), โรงยิม (ประตู รร.อิงเต๋อ) และถนนที่มีต้นไม้สองข้างทาง (ถนนซิวเต๋อ)',
+                'ไฮไลต์จุดถ่ายรูป (เรียงตามเส้นทางเดินวน): ทะเลสาบหนิงจิ้ง → บันไดใหญ่ Activity Center (F4 เปิดตัว) → ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (ซานไช่) → โรงยิม (ประตู รร.อิงเต๋อ) → ถนนซิวเต๋อ → อาคารเรียนรวม (ฉากหกสูง) → ลานน้ำพุโรมัน (ฉากจบการศึกษาภาค 2) → ตึกอธิการบดี',
                 'มื้อเที่ยง: แวะกินใน ม. (湖畔咖啡 ริมทะเลสาบ) หรือโซนถนนเสินหนงหน้า ม. (ก๋วยเตี๋ยวเนื้อ 中正大四喜牛肉麵, ข้าวหน้าญี่ปุ่น ฯลฯ แนะนำพกเงินสด)'
               ],
               tip: 'ทริคแท็กซี่: ลองใช้ Google Translate ถามคนขับขาไปว่าสะดวกมารับขากลับตอน 15:45 น. ไหม แล้วขอ LINE ไว้ จะได้ไม่ต้องลุ้นเรียกรถขากลับ | กดปุ่มด้านล่างเพื่อเปิดคู่มือตามรอย F4 ฉบับเต็มทั้ง 8 จุด',
               actionF4: true,
               lat: 23.5622,
               lng: 120.4730,
-              mapQuery: 'National Chung Cheng University Chiayi'
+              mapQuery: '國立中正大學 嘉義縣民雄鄉大學路一段168號'
             },
             {
               id: 'd2_3',
@@ -658,7 +646,7 @@
               ],
               lat: 24.1121,
               lng: 120.6157,
-              mapQuery: 'THSR Taichung Station'
+              mapQuery: '高鐵台中站'
             },
             {
               id: 'd2_4',
@@ -675,7 +663,7 @@
               ],
               lat: 24.1353,
               lng: 120.6881,
-              mapQuery: 'CityInn Hotel Plus Taichung Station Branch'
+              mapQuery: '新驛旅店台中車站店 台中市東區復興路四段133號'
             }
           ]
         },
@@ -687,7 +675,7 @@
           summary: 'นั่งรถบัสสาย 6670 ขึ้นสู่ Sun Moon Lake ล่องเรือแวะ 3 ท่าเรือ ขึ้นกระเช้าชมวิว และปั่นจักรยานเลียบน้ำไป Xiangshan',
           hotel: 'Shui Sha Lian Hotel (Shuishe)',
           hotelChinese: '水沙連大飯店',
-          hotelMapQuery: 'Shui Sha Lian Hotel Sun Moon Lake',
+          hotelMapQuery: '碼頭水沙連大飯店 南投縣魚池鄉名勝街5號',
           transitDetails: [
             {
               from: 'CityInn Hotel Plus Taichung Station',
@@ -758,7 +746,7 @@
               ],
               lat: 24.1369,
               lng: 120.6852,
-              mapQuery: 'Taichung Transit Center'
+              mapQuery: '臺中轉運中心 台中市東區建國路300號'
             },
             {
               id: 'd3_2',
@@ -774,7 +762,7 @@
               ],
               lat: 23.8648,
               lng: 120.9135,
-              mapQuery: 'Shui Sha Lian Hotel Sun Moon Lake'
+              mapQuery: '碼頭水沙連大飯店 南投縣魚池鄉名勝街5號'
             },
             {
               id: 'd3_3',
@@ -789,7 +777,7 @@
               ],
               lat: 23.8544,
               lng: 120.9154,
-              mapQuery: 'Xuanguang Temple Sun Moon Lake'
+              mapQuery: '日月潭玄光寺 南投縣魚池鄉中正路338號'
             },
             {
               id: 'd3_4',
@@ -804,7 +792,7 @@
               ],
               lat: 23.8485,
               lng: 120.9317,
-              mapQuery: 'Ita Thao Pier Sun Moon Lake'
+              mapQuery: '伊達邵碼頭 南投縣魚池鄉'
             },
             {
               id: 'd3_5',
@@ -821,7 +809,7 @@
               ],
               lat: 23.8473,
               lng: 120.9311,
-              mapQuery: '哖記蛋捲 義勇街118號 日月潭'
+              mapQuery: '哖記紅茶蛋捲 南投縣魚池鄉義勇街118號'
             },
             {
               id: 'd3_6',
@@ -838,7 +826,7 @@
               tip: 'กระเช้าปิดขายตั๋ว 16:00 น. และเรือข้ามฟากรอบสุดท้ายประมาณ 17:00 น.',
               lat: 23.8529,
               lng: 120.9383,
-              mapQuery: 'Sun Moon Lake Ropeway Station'
+              mapQuery: '日月潭纜車站 南投縣魚池鄉中正路102號'
             },
             {
               id: 'd3_7',
@@ -855,7 +843,7 @@
               tip: 'ร้านเช่าจักรยานปิด ~17:30–18:00 น. หากเหนื่อยสามารถยกไปปั่นรอบเช้า Day 4 (08:00–09:30 น.) แทนได้',
               lat: 23.8511,
               lng: 120.9016,
-              mapQuery: 'Xiangshan Visitor Center Sun Moon Lake'
+              mapQuery: '向山行政暨遊客中心 南投縣魚池鄉中山路599號'
             }
           ]
         },
@@ -867,7 +855,7 @@
           summary: 'ตื่นชมหมอกยามเช้า นั่งบัสและ THSR กลับไทเป ฝากกระเป๋า กินอาเก่ยเจย์โจว และชมพระอาทิตย์ตกริมแม่น้ำตั้นสุ่ย',
           hotel: 'CHECK inn Select New Taipei Sanchong Waterfront',
           hotelChinese: '雀客藏居 新北三重水漾',
-          hotelMapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront',
+          hotelMapQuery: '雀客藏居新北三重水漾 新北市三重區捷運路77號',
           transitDetails: [
             {
               from: 'Sun Moon Lake (Shuishe)',
@@ -942,7 +930,7 @@
               ],
               lat: 23.8665,
               lng: 120.9137,
-              mapQuery: 'Shuishe Visitor Center Sun Moon Lake'
+              mapQuery: '水社遊客中心 南投縣魚池鄉中山路163號'
             },
             {
               id: 'd4_2',
@@ -959,7 +947,7 @@
               tip: 'ทริค: หากรับตั๋วกระดาษแล้วเปลี่ยนรอบที่เคาน์เตอร์ฟรี 1 ครั้ง หรือถ้าตกรอบนำตั๋วเดิมขึ้นตู้ Non-Reserved ตู้ 10-12 ขบวนถัดไปได้เลย',
               lat: 25.0478,
               lng: 121.5170,
-              mapQuery: 'Taipei Main Station'
+              mapQuery: '台北車站'
             },
             {
               id: 'd4_3',
@@ -975,7 +963,7 @@
               tip: 'แผนสำรอง: หากถึง Taipei Main Station หลัง 14:30 น. แนะนำฝากกระเป๋าในล็อกเกอร์สถานีแล้วไปตั้นสุ่ยเลย เพื่อให้ไปทันพระอาทิตย์ตก',
               lat: 25.0558,
               lng: 121.4827,
-              mapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront'
+              mapQuery: '雀客藏居新北三重水漾 新北市三重區捷運路77號'
             },
             {
               id: 'd4_4',
@@ -993,7 +981,7 @@
               tip: 'ร้านอาเก่ยเจย์โจวรับเฉพาะเงินสดเท่านั้น',
               lat: 25.1714,
               lng: 121.4388,
-              mapQuery: '淡水老街文化阿給 No 138 Zhongzheng Road Tamsui'
+              mapQuery: '老街文化阿給 新北市淡水區中正路138號'
             },
             {
               id: 'd4_5',
@@ -1009,7 +997,7 @@
               ],
               lat: 25.0879,
               lng: 121.5241,
-              mapQuery: 'Shilin Night Market Taipei'
+              mapQuery: '士林夜市 台北市士林區'
             }
           ]
         },
@@ -1021,7 +1009,7 @@
           summary: 'เก็บตกของฝาก นั่ง Airport MRT ขบวน Commuter ยิงยาวตรงจาก Sanchong (A2) สู่สนามบินเถาหยวน',
           hotel: 'เดินทางกลับสนามบินสุวรรณภูมิ (BKK)',
           hotelChinese: '桃園國際機場',
-          hotelMapQuery: 'Taoyuan International Airport',
+          hotelMapQuery: '臺灣桃園國際機場',
           transitDetails: [
             {
               from: 'CHECK inn Select Sanchong Waterfront',
@@ -1050,7 +1038,7 @@
               ],
               lat: 25.0556,
               lng: 121.4840,
-              mapQuery: 'Taoyuan Airport MRT Sanchong Station'
+              mapQuery: '桃園機場捷運 A2三重站 新北市三重區捷運路36號'
             },
             {
               id: 'd5_2',
@@ -1066,7 +1054,7 @@
               ],
               lat: 25.0797,
               lng: 121.2342,
-              mapQuery: 'Taoyuan International Airport'
+              mapQuery: '臺灣桃園國際機場'
             }
           ]
         }
@@ -1082,66 +1070,66 @@
           id: 'f4_1',
           order: 1,
           category: 'จุดที่ 1 · ตามรอย F4',
-          name: 'บันไดใหญ่ / อาคารกิจกรรมนักศึกษา (Activity Center)',
-          chinese: '國立中正大學活動中心',
-          scene: 'ฉากเปิดตัวแก๊ง F4 เดินเรียงแถวสุดเท่, ฉากสะพานริมน้ำที่ซานไช่เจอชิงเหอ และมุมบันไดชั้น 2 ของซานไช่กับเต้าหมิงซื่อ',
-          locationDetail: 'อยู่ด้านซ้ายมือไม่ไกลจากประตูทางเข้าหลักของมหาวิทยาลัย เดินถึงเป็นจุดแรก บันไดใหญ่ (Grand Staircase) อยู่ด้านหน้าโถงทางขึ้นตัวอาคาร ส่วนมุมบันไดชั้น 2 ให้ขึ้นบันไดใหญ่แล้วเดินตามระเบียงอาคารไปสุดทาง',
-          hours: 'ถ่ายได้ทั้งมุมช้อนจากด้านล่างและมุมกว้างจากด้านบน',
-          lat: 23.5637,
-          lng: 120.4754,
-          mapQuery: 'National Chung Cheng University Activity Center'
+          name: 'ทะเลสาบหนิงจิ้ง (Tranquil Lake)',
+          chinese: '寧靜湖',
+          scene: 'ฉากซานไช่นั่งกินข้าวกลางวันกับชิงเหอ ก่อนที่เต้าหมิงซื่อจะเดินมาเห็น',
+          locationDetail: 'เข้าประตูหน้ามหาวิทยาลัยแล้วเดินขึ้นฝั่งซ้าย (~350 ม.) จะเจอเป็นจุดแรก จุดถ่ายรูปคือทางเดินเลียบขอบสระและสะพานโค้งข้ามน้ำด้านล่างคาเฟ่ริมน้ำ (湖畔咖啡)',
+          hours: 'บรรยากาศร่มรื่น เหมาะเริ่มต้นถ่ายรูปหรือแวะจิบกาแฟที่จุด 9 ริมทะเลสาบ',
+          lat: 23.5609,
+          lng: 120.4707,
+          mapQuery: '中正大學寧靜湖 嘉義縣民雄鄉'
         },
         {
           id: 'f4_2',
           order: 2,
           category: 'จุดที่ 2 · ตามรอย F4',
-          name: 'ทะเลสาบหนิงจิ้ง (Tranquil Lake)',
-          chinese: '寧靜湖',
-          scene: 'ฉากซานไช่นั่งกินข้าวกลางวันกับชิงเหอ ก่อนที่เต้าหมิงซื่อจะเดินมาเห็น',
-          locationDetail: 'อยู่ติดกับอาคาร Activity Center ฝั่งซ้ายของถนนทางเข้า เดินเชื่อมต่อกัน 1–2 นาที จุดถ่ายรูปคือทางเดินเลียบขอบสระและสะพานโค้งข้ามน้ำด้านล่างคาเฟ่ริมน้ำ (湖畔咖啡)',
-          hours: 'บรรยากาศร่มรื่น เหมาะแวะถ่ายรูปและพักกินกาแฟ/มื้อเที่ยง',
-          lat: 23.5608,
-          lng: 120.4716,
-          mapQuery: 'Ningjing Lake National Chung Cheng University'
+          name: 'บันไดใหญ่ / อาคารกิจกรรมนักศึกษา (Activity Center)',
+          chinese: '國立中正大學活動中心',
+          scene: 'ฉากเปิดตัวแก๊ง F4 เดินเรียงแถวสุดเท่, ฉากสะพานริมน้ำที่ซานไช่เจอชิงเหอ และมุมบันไดชั้น 2 ของซานไช่กับเต้าหมิงซื่อ',
+          locationDetail: 'อยู่ติดกับทะเลสาบหนิงจิ้ง เดินต่อแค่ ~180 ม. (2 นาที) บันไดใหญ่ (Grand Staircase) อยู่ด้านหน้าโถงทางขึ้นตัวอาคาร ส่วนมุมบันไดชั้น 2 ให้ขึ้นบันไดใหญ่แล้วเดินตามระเบียงอาคารไปสุดทาง',
+          hours: 'ถ่ายได้ทั้งมุมช้อนจากด้านล่างและมุมกว้างจากด้านบน',
+          lat: 23.5607,
+          lng: 120.4725,
+          mapQuery: '國立中正大學活動中心 嘉義縣民雄鄉'
         },
         {
           id: 'f4_3',
           order: 3,
           category: 'จุดที่ 3 · ตามรอย F4',
-          name: 'ตึกอธิการบดี (Administration Building)',
-          chinese: '國立中正大學行政大樓 (ฝั่งตะวันตก 西棟 / ฝั่งตะวันออก 東棟)',
-          scene: 'ฉากระเบียงชั้น 3 ที่ซานไช่หลบมาระบายอารมณ์และเจอกับฮัวเจ๋อเล่ยบ่อยครั้ง',
-          locationDetail: 'อยู่ใจกลางมหาวิทยาลัยทางขวามือของถนนสายหลัก อาคารลักษณะเหมือนขั้นบันไดพีระมิดจีน ระเบียงชั้น 3 มองไปทางขวาเห็นลานน้ำพุ มองทางซ้ายเห็นคณะอักษรศาสตร์',
-          hours: 'เป็นอาคารทำงานเจ้าหน้าที่ บางชั้นอาจจำกัดบุคคลภายนอก แนะนำเก็บภาพจากลานด้านหน้าหรือพื้นที่ส่วนกลาง',
-          lat: 23.5618,
-          lng: 120.4737,
-          mapQuery: 'National Chung Cheng University Administration Building'
+          name: 'ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (CCU Library)',
+          chinese: '國立中正大學圖書館',
+          scene: 'ตู้ล็อกเกอร์หมายเลข 150 ของซานไช่ จุดเริ่มต้นเรื่องราวใบแดง (Red Card) จาก F4 และโซนโรงอาหารชั้นใต้ดินที่ F4 มานั่งรวมตัว',
+          locationDetail: 'เดินขึ้นทิศเหนือจาก Activity Center ประมาณ ~330 ม. (4–5 นาที) อาคารอิฐแดงหลังคาเฉียงใจกลางมหาวิทยาลัย เดินลงไปที่ชั้นใต้ดิน (Basement) โซนตู้ล็อกเกอร์ฝากของ',
+          hours: 'เปิด 08:10–21:30 น. มีนักศึกษาอ่านหนังสืออยู่ โปรดเดินและถ่ายรูปอย่างเงียบสงบ',
+          lat: 23.5633,
+          lng: 120.4741,
+          mapQuery: '國立中正大學圖書館 嘉義縣民雄鄉'
         },
         {
           id: 'f4_4',
           order: 4,
           category: 'จุดที่ 4 · ตามรอย F4',
-          name: 'ลานน้ำพุโรมัน (University Square / Roman Fountain)',
-          chinese: '中正大學羅馬噴水池',
-          scene: 'ฉากพิธีจบการศึกษาของแก๊ง F4 ช่วงเปิดเรื่องภาค 2',
-          locationDetail: 'อยู่สุดถนนสายหลักจื่อจิง (Zijing Blvd.) ถัดขึ้นมาจากตึกอธิการบดี เป็นลานวงกลมใหญ่ล้อมรอบด้วยเสาไฟสไตล์ญี่ปุ่น 12 ต้น',
-          hours: 'น้ำพุเปิดพุ่งทุกๆ ครึ่งชั่วโมง (ตรงเวลาและครึ่งชั่วโมง) ช่วงบ่ายมีแดดมักเห็นรุ้งกินน้ำตรงละอองน้ำพุ',
-          lat: 23.5612,
-          lng: 120.4732,
-          mapQuery: 'National Chung Cheng University Fountain'
+          name: 'โรงยิม (Gymnasium)',
+          chinese: '國立中正大學體育館',
+          scene: 'ฉากประตูทางเข้าและด้านหน้าโรงเรียนคุณหนูอิงเต๋อ',
+          locationDetail: 'เดินตรงขึ้นทิศเหนือจากหอสมุดไปจุดเหนือสุดของเส้นทาง (~290 ม. / 4 นาที) จุดถ่ายรูปคือด้านหน้าอาคารผนังอิฐสีแดง คานรูปตัว L และเสากลมใหญ่',
+          hours: 'เปิด 08:00–21:00 น. ด้านนอกเดินเข้าไปถ่ายรูปได้ตลอด',
+          lat: 23.5657,
+          lng: 120.4731,
+          mapQuery: '國立中正大學體育館 嘉義縣民雄鄉'
         },
         {
           id: 'f4_5',
           order: 5,
           category: 'จุดที่ 5 · ตามรอย F4',
-          name: 'ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (CCU Library)',
-          chinese: '國立中正大學圖書館',
-          scene: 'ตู้ล็อกเกอร์หมายเลข 150 ของซานไช่ จุดเริ่มต้นเรื่องราวใบแดง (Red Card) จาก F4 และโซนโรงอาหารชั้นใต้ดินที่ F4 มานั่งรวมตัว',
-          locationDetail: 'อาคารอิฐแดงหลังคาเฉียง ใกล้โซนใจกลางมหาวิทยาลัยไม่ไกลจากลานน้ำพุ เดินลงไปที่ชั้นใต้ดิน (Basement) โซนตู้ล็อกเกอร์ฝากของ',
-          hours: 'เปิด 08:10–21:30 น. มีนักศึกษาอ่านหนังสืออยู่ โปรดเดินและถ่ายรูปอย่างเงียบสงบ',
-          lat: 23.5629,
-          lng: 120.4743,
-          mapQuery: 'National Chung Cheng University Library'
+          name: 'ถนนที่มีต้นไม้สองข้างทาง (ถนนซิวเต๋อ / ถนนวงแหวนรอบนอก)',
+          chinese: '修德路 (中正外環道)',
+          scene: 'ฉากซานไช่ขี่มอเตอร์ไซค์มาเรียนที่อิงเต๋อทุกวัน',
+          locationDetail: 'เดินวนขวาจากโรงยิมตามถนนโค้งรอบนอกฝั่งตะวันออก (~295 ม.) ที่มีต้นไม้ใหญ่เรียงรายตลอดสองข้างทาง แวะเก็บภาพริมทางเท้าก่อนเดินลงสู่โซนอาคารเรียน',
+          hours: 'ระวังรถที่สัญจรผ่านไปมาขณะถ่ายรูป',
+          lat: 23.5650,
+          lng: 120.4759,
+          mapQuery: ''
         },
         {
           id: 'f4_6',
@@ -1150,37 +1138,37 @@
           name: 'อาคารเรียนรวม (Common Classroom Building)',
           chinese: '共同教室大樓',
           scene: 'ฉากโถงทางเดินประโยคคลาสสิกที่ฮัวเจ๋อเล่ยสอนซานไช่ว่า "เมื่อไหร่ที่อยากร้องไห้ ให้ลองทำท่าหกสูง น้ำตาจะได้ไม่ไหล"',
-          locationDetail: 'อยู่ในโซนกลุ่มอาคารเรียนถัดจากหอสมุดและลานกลางมหาวิทยาลัย จุดถ่ายรูปคือโถงทางเดินยาวของตัวอาคาร',
+          locationDetail: 'เดินลงทิศใต้จากถนนซิวเต๋อเข้าสู่โซนกลุ่มอาคารเรียน (~245 ม. / 3 นาที) จุดถ่ายรูปคือโถงทางเดินยาวของตัวอาคาร',
           hours: 'วันธรรมดามีการเรียนการสอนปกติ ถ่ายรูปเฉพาะบริเวณโถงทางเดินด้านนอกโดยไม่รบกวนนักศึกษา',
-          lat: 23.5620,
-          lng: 120.4758,
-          mapQuery: 'National Chung Cheng University General Classroom Building'
+          lat: 23.5628,
+          lng: 120.4763,
+          mapQuery: '國立中正大學共同教室大樓 嘉義縣民雄鄉'
         },
         {
           id: 'f4_7',
           order: 7,
           category: 'จุดที่ 7 · ตามรอย F4',
-          name: 'โรงยิม (Gymnasium)',
-          chinese: '國立中正大學體育館',
-          scene: 'ฉากประตูทางเข้าและด้านหน้าโรงเรียนคุณหนูอิงเต๋อ',
-          locationDetail: 'อยู่ฝั่งทิศตะวันออกเฉียงใต้ของมหาวิทยาลัย ห่างจากโซนตึกเรียนพอสมควร (เผื่อเวลาเดิน 10–15 นาที) จุดถ่ายรูปคือด้านหน้าอาคารผนังอิฐสีแดง คานรูปตัว L และเสากลมใหญ่',
-          hours: 'เปิด 08:00–21:00 น. ด้านนอกเดินเข้าไปถ่ายรูปได้ตลอด',
-          lat: 23.5651,
-          lng: 120.4748,
-          mapQuery: 'National Chung Cheng University Gymnasium'
+          name: 'ลานน้ำพุโรมัน (University Square / Roman Fountain)',
+          chinese: '中正大學羅馬噴水池',
+          scene: 'ฉากพิธีจบการศึกษาของแก๊ง F4 ช่วงเปิดเรื่องภาค 2',
+          locationDetail: 'เดินต่อจากอาคารเรียนรวมไปทางซ้ายแค่ ~110 ม. (1–2 นาที) เป็นลานวงกลมใหญ่กลางถนนสายหลักล้อมรอบด้วยเสาไฟสไตล์ญี่ปุ่น 12 ต้น',
+          hours: 'น้ำพุเปิดพุ่งทุกๆ ครึ่งชั่วโมง (ตรงเวลาและครึ่งชั่วโมง) ช่วงบ่ายมีแดดมักเห็นรุ้งกินน้ำตรงละอองน้ำพุ',
+          lat: 23.5626,
+          lng: 120.4752,
+          mapQuery: '中正大學噴水池 嘉義縣民雄鄉'
         },
         {
           id: 'f4_8',
           order: 8,
           category: 'จุดที่ 8 · ตามรอย F4',
-          name: 'ถนนที่มีต้นไม้สองข้างทาง (ถนนซิวเต๋อ / ถนนวงแหวนรอบนอก)',
-          chinese: '修德路 (中正外環道)',
-          scene: 'ฉากซานไช่ขี่มอเตอร์ไซค์มาเรียนที่อิงเต๋อทุกวัน',
-          locationDetail: 'ถนนโค้งโอบล้อมรอบรั้วมหาวิทยาลัยที่มีต้นไม้ใหญ่เรียงรายตลอดสองข้างทาง แวะถ่ายรูปริมทางเท้าก่อนเดินกลับออกไปหน้าประตูหลัก',
-          hours: 'ระวังรถที่สัญจรผ่านไปมาขณะถ่ายรูป',
-          lat: 23.5646,
-          lng: 120.4705,
-          mapQuery: '修德路 國立中正大學'
+          name: 'ตึกอธิการบดี (Administration Building)',
+          chinese: '國立中正大學行政大樓 (ฝั่งตะวันตก 西棟 / ฝั่งตะวันออก 東棟)',
+          scene: 'ฉากระเบียงชั้น 3 ที่ซานไช่หลบมาระบายอารมณ์และเจอกับฮัวเจ๋อเล่ยบ่อยครั้ง',
+          locationDetail: 'เดินลงมาจากลานน้ำพุโรมันแค่ ~100 ม. (1 นาที) อาคารลักษณะเหมือนขั้นบันไดพีระมิดจีน ระเบียงชั้น 3 มองเห็นลานน้ำพุ จากจุดนี้เดินตรงลงใต้กลับออกหน้า ม. ไปจุด 10 ได้สะดวกมาก',
+          hours: 'เป็นอาคารทำงานเจ้าหน้าที่ บางชั้นอาจจำกัดบุคคลภายนอก แนะนำเก็บภาพจากลานด้านหน้าหรือพื้นที่ส่วนกลาง',
+          lat: 23.5618,
+          lng: 120.4754,
+          mapQuery: '國立中正大學行政大樓 嘉義縣民雄鄉'
         },
         {
           id: 'f4_9',
@@ -1189,11 +1177,11 @@
           name: 'คาเฟ่ริมทะเลสาบหนิงจิ้ง',
           chinese: '湖畔咖啡',
           scene: 'ร้านอาหารและคาเฟ่บรรยากาศร่มรื่นริมทะเลสาบหนิงจิ้ง เหนือสะพานโค้งข้ามน้ำ',
-          locationDetail: 'อยู่ติดกับทะเลสาบหนิงจิ้ง ใกล้กับอาคาร Activity Center เดินแวะพักเหนื่อยและกินมื้อเที่ยงได้สะดวก',
+          locationDetail: 'อยู่ติดกับทะเลสาบหนิงจิ้ง (จุดที่ 1) และอาคาร Activity Center (จุดที่ 2) เดินแวะพักเหนื่อยและกินมื้อเที่ยงได้สะดวก',
           hours: 'เหมาะแวะพักกินกาแฟหรือมื้อเที่ยงในมหาวิทยาลัย',
-          lat: 23.5604,
-          lng: 120.4721,
-          mapQuery: '湖畔咖啡 國立中正大學'
+          lat: 23.5612,
+          lng: 120.4715,
+          mapQuery: '湖畔咖啡 國立中正大學 嘉義縣民雄鄉'
         },
         {
           id: 'f4_10',
@@ -1202,11 +1190,11 @@
           name: 'ก๋วยเตี๋ยวเนื้อถนนเสินหนง (โซนหน้า ม.)',
           chinese: '中正大四喜牛肉麵',
           scene: 'ร้านก๋วยเตี๋ยวเนื้อชื่อดังโซนถนนเสินหนงหน้า ม.จงเจิ้ง (ยังมีร้านข้าวหน้าญี่ปุ่นและอาหารท้องถิ่นอีกหลายร้าน)',
-          locationDetail: 'อยู่โซนถนนเสินหนงด้านหน้ามหาวิทยาลัย เดินออกไปหาของกินก่อนหรือหลังเดินเก็บจุดถ่ายรูปได้',
+          locationDetail: 'อยู่โซนถนนเสินหนงด้านหน้ามหาวิทยาลัย เดินลงใต้จากตึกอธิการบดี (จุดที่ 8) ออกหน้า ม. ไปกินหลังเดินเก็บครบทุกจุดได้พอดี',
           hours: 'แนะนำพกเงินสดสำหรับร้านอาหารท้องถิ่นหน้ามหาวิทยาลัย',
-          lat: 23.5567,
-          lng: 120.4723,
-          mapQuery: '中正大四喜牛肉麵'
+          lat: 23.5569,
+          lng: 120.4753,
+          mapQuery: '中正大四喜牛肉麵 嘉義縣民雄鄉正義一街66號'
         }
       ]
     };
@@ -1243,13 +1231,13 @@
     }
 
     /**
-     * Generate direct Google Maps Turn-by-Turn Navigation URL
+     * Generate direct Google Maps Place View URL
      */
     function getGoogleMapsUrl(query, lat, lng) {
       if (query) {
-        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
       }
-      return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+      return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
     }
 
     /**
@@ -1278,28 +1266,29 @@
 
       let pins = [];
       let title = 'แผนที่เส้นทาง';
-      let subtitle = 'คลิกหมุดเพื่อดูตำแหน่งและเปิดนำทาง Google Maps';
+      let subtitle = 'คลิกหมุดเพื่อดูตำแหน่งและเปิดดูใน Google Maps';
       const lineColor = THEME[tabId]?.hex || THEME.overview.hex;
 
       if (tabId === 'overview') {
         title = 'แผนที่ภาพรวมทั่วไต้หวัน (Day 1 – Day 5)';
         subtitle = 'หมุดไฮไลต์หลักตลอดทั้ง 5 วัน';
         pins = [
-          { id: 'ov_1', label: 'D1', color: THEME.day1.hex, title: 'Day 1 · ย่านซินอี้ & Taipei 101', chinese: '台北101 / 信義區', desc: 'Park Taipei Hotel · Uni-ustyle · Fubon Art · ATT 4 FUN · Taipei 101', lat: 25.0339, lng: 121.5645, mapQuery: 'Taipei 101 Shopping Center' },
-          { id: 'ov_2', label: 'D2', color: THEME.day2.hex, title: 'Day 2 · ม.จงเจิ้ง (เจียอี้)', chinese: '國立中正大學', desc: 'นั่ง THSR ไปตามรอย F4 ที่โรงเรียนอิงเต๋อ', lat: 23.5622, lng: 120.4730, mapQuery: 'National Chung Cheng University Chiayi' },
-          { id: 'ov_3', label: 'D2', color: THEME.day2.hex, title: 'Day 2 · ที่พักสถานีรถไฟไทจง', chinese: '新驛旅店 台中車站店', desc: 'CityInn Hotel Plus Taichung Station Branch', lat: 24.1353, lng: 120.6881, mapQuery: 'CityInn Hotel Plus Taichung Station Branch' },
-          { id: 'ov_4', label: 'D3', color: THEME.day3.hex, title: 'Day 3 · ทะเลสาบสุริยันจันทรา', chinese: '日月潭', desc: 'Shui Sha Lian Hotel · ล่องเรือ · กระเช้า · ปั่นจักรยาน Xiangshan', lat: 23.8648, lng: 120.9135, mapQuery: 'Shuishe Pier Sun Moon Lake' },
-          { id: 'ov_5', label: 'D4', color: THEME.day4.hex, title: 'Day 4 · ถนนโบราณตั้นสุ่ย', chinese: '淡水老街文化阿給', desc: 'กินอาเก่ยเจย์โจว & ชมพระอาทิตย์ตกริมแม่น้ำ', lat: 25.1714, lng: 121.4388, mapQuery: '淡水老街文化阿給 No 138 Zhongzheng Road Tamsui' },
-          { id: 'ov_6', label: 'D4', color: THEME.day4.hex, title: 'Day 4 · ที่พักย่านซานฉง (A2)', chinese: '雀客藏居 新北三重水漾', desc: 'CHECK inn Select New Taipei Sanchong Waterfront', lat: 25.0558, lng: 121.4827, mapQuery: 'CHECK inn Select New Taipei Sanchong Waterfront' },
-          { id: 'ov_7', label: 'D5', color: THEME.day5.hex, title: 'Day 5 · สนามบินเถาหยวน (TPE)', chinese: '桃園國際機場', desc: 'นั่ง Airport MRT จาก Sanchong (A2) ยิงยาวสู่สนามบิน', lat: 25.0797, lng: 121.2342, mapQuery: 'Taoyuan International Airport' }
+          { id: 'ov_1', label: 'D1', color: THEME.day1.hex, title: 'Day 1 · ย่านซินอี้ & Taipei 101', chinese: '台北101 / 信義區', desc: 'Park Taipei Hotel · Uni-ustyle · Fubon Art · ATT 4 FUN · Taipei 101', lat: 25.0339, lng: 121.5645, mapQuery: '台北101購物中心' },
+          { id: 'ov_2', label: 'D2', color: THEME.day2.hex, title: 'Day 2 · ม.จงเจิ้ง (เจียอี้)', chinese: '國立中正大學', desc: 'นั่ง THSR ไปตามรอย F4 ที่โรงเรียนอิงเต๋อ', lat: 23.5622, lng: 120.4730, mapQuery: '國立中正大學 嘉義縣民雄鄉大學路一段168號' },
+          { id: 'ov_3', label: 'D2', color: THEME.day2.hex, title: 'Day 2 · ที่พักสถานีรถไฟไทจง', chinese: '新驛旅店 台中車站店', desc: 'CityInn Hotel Plus Taichung Station Branch', lat: 24.1353, lng: 120.6881, mapQuery: '新驛旅店台中車站店 台中市東區復興路四段133號' },
+          { id: 'ov_4', label: 'D3', color: THEME.day3.hex, title: 'Day 3 · ทะเลสาบสุริยันจันทรา', chinese: '日月潭', desc: 'Shui Sha Lian Hotel · ล่องเรือ · กระเช้า · ปั่นจักรยาน Xiangshan', lat: 23.8648, lng: 120.9135, mapQuery: '水社碼頭 南投縣魚池鄉名勝街11號' },
+          { id: 'ov_5', label: 'D4', color: THEME.day4.hex, title: 'Day 4 · ถนนโบราณตั้นสุ่ย', chinese: '淡水老街文化阿給', desc: 'กินอาเก่ยเจย์โจว & ชมพระอาทิตย์ตกริมแม่น้ำ', lat: 25.1714, lng: 121.4388, mapQuery: '老街文化阿給 新北市淡水區中正路138號' },
+          { id: 'ov_6', label: 'D4', color: THEME.day4.hex, title: 'Day 4 · ที่พักย่านซานฉง (A2)', chinese: '雀客藏居 新北三重水漾', desc: 'CHECK inn Select New Taipei Sanchong Waterfront', lat: 25.0558, lng: 121.4827, mapQuery: '雀客藏居新北三重水漾 新北市三重區捷運路77號' },
+          { id: 'ov_7', label: 'D5', color: THEME.day5.hex, title: 'Day 5 · สนามบินเถาหยวน (TPE)', chinese: '桃園國際機場', desc: 'นั่ง Airport MRT จาก Sanchong (A2) ยิงยาวสู่สนามบิน', lat: 25.0797, lng: 121.2342, mapQuery: '臺灣桃園國際機場' }
         ];
       } else if (tabId === 'f4') {
         title = 'แผนที่ตามรอย F4 ใน ม.จงเจิ้ง (CCU)';
-        subtitle = 'ปักหมุดครบทั้ง 8 จุดตามรอยซีรีส์ + 2 จุดมื้อเที่ยง';
+        subtitle = 'เส้นทางเดินวน 8 จุดตามรอยซีรีส์ (สีฟ้า) + 2 จุดพักกินข้าว (สีส้ม)';
         pins = TRIP_DATA.f4Spots.map(s => ({
           id: s.id,
           label: String(s.order),
-          color: THEME.f4.hex,
+          color: s.order <= 8 ? THEME.f4.hex : '#D97706',
+          isRoute: s.order <= 8,
           title: `${s.order}. ${s.name}`,
           chinese: s.chinese,
           desc: s.scene,
@@ -1331,9 +1320,13 @@
       document.getElementById('mapPinCount').textContent = `ปักหมุดทั้งหมด ${pins.length} จุด`;
 
       const latLngs = [];
+      const routeLatLngs = [];
 
       pins.forEach(pin => {
         latLngs.push([pin.lat, pin.lng]);
+        if (pin.isRoute !== false) {
+          routeLatLngs.push([pin.lat, pin.lng]);
+        }
         const navUrl = getGoogleMapsUrl(pin.mapQuery, pin.lat, pin.lng);
 
         const popupHtml = `
@@ -1349,8 +1342,8 @@
                 class="nav-btn-white w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white transition hover:opacity-90 shadow-sm"
                 style="background-color: ${pin.color}; color: #ffffff !important;"
               >
-                ${ICONS.nav}
-                <span>นำทางใน Google Maps</span>
+                ${ICONS.map}
+                <span>เปิดดูใน Google Maps</span>
               </a>
             </div>
           </div>
@@ -1366,8 +1359,8 @@
         markerRegistry[pin.id] = marker;
       });
 
-      if (latLngs.length > 1) {
-        L.polyline(latLngs, {
+      if (routeLatLngs.length > 1) {
+        L.polyline(routeLatLngs, {
           color: lineColor,
           weight: 3,
           opacity: 0.55,
@@ -1409,46 +1402,6 @@
       if (map && currentBounds) {
         map.fitBounds(currentBounds, { padding: [44, 44], maxZoom: activeTab === 'f4' ? 16 : 15 });
       }
-    }
-
-    // ==================== UTILITIES ====================
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-    }
-
-    /**
-     * Copy text using execCommand('copy') for reliable iframe support
-     */
-    function copyText(text) {
-      try {
-        const el = document.createElement('textarea');
-        el.value = text;
-        el.setAttribute('readonly', '');
-        el.style.position = 'fixed';
-        el.style.opacity = '0';
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
-        showToast(`คัดลอก "${text}" แล้ว`);
-      } catch (e) {
-        showToast('ไม่สามารถคัดลอกข้อความได้');
-      }
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMsg');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-3');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2000);
     }
 
     // ==================== TAB & VIEW RENDERING ====================
@@ -1565,14 +1518,8 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shadow-sm"
               >
-                ${ICONS.nav} นำทาง Google Maps
+                ${ICONS.map} ดูใน Google Maps
               </a>
-              <button
-                onclick="copyText('${escapeJs(h.chinese)}')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200/80 transition"
-              >
-                ${ICONS.copy} คัดลอกชื่อจีน
-              </button>
             </div>
           </div>
         `;
@@ -1693,7 +1640,7 @@
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition shadow-sm"
                 style="background-color: ${t.hex};"
               >
-                ${ICONS.nav} นำทาง Google Maps
+                ${ICONS.map} ดูใน Google Maps
               </a>
 
               <button
@@ -1702,15 +1649,6 @@
               >
                 ${ICONS.pin} ดูหมุดบนแผนที่
               </button>
-
-              ${item.chinese ? `
-                <button
-                  onclick="copyText('${escapeJs(item.chinese)}')"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition"
-                >
-                  ${ICONS.copy} คัดลอกชื่อจีน
-                </button>
-              ` : ''}
 
               ${item.actionF4 ? `
                 <button
@@ -1780,7 +1718,7 @@
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition shadow-sm"
                 style="background-color: ${t.hex};"
               >
-                ${ICONS.nav} นำทางไปที่พัก
+                ${ICONS.map} ดูที่พักใน Google Maps
               </a>
             </div>
           </div>
@@ -1849,19 +1787,24 @@
       const t = THEME.f4;
       const spotsHtml = TRIP_DATA.f4Spots.map(spot => {
         const navUrl = getGoogleMapsUrl(spot.mapQuery, spot.lat, spot.lng);
+        const isDining = spot.order > 8;
+        const accentHex = isDining ? '#D97706' : t.hex;
+        const badgeClasses = isDining
+          ? 'text-amber-800 bg-amber-50 border-amber-200'
+          : `${t.softText} ${t.softBg} ${t.border}`;
         return `
-          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-sm hover:border-sky-300 transition">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-sm ${isDining ? 'hover:border-amber-300' : 'hover:border-sky-300'} transition">
             <div class="flex items-start gap-3.5">
               <button
                 onclick="focusPinOnMap('${spot.id}')"
                 class="shrink-0 w-9 h-9 rounded-full text-white text-sm font-bold flex items-center justify-center shadow-sm hover:scale-105 transition"
-                style="background-color: ${t.hex};"
+                style="background-color: ${accentHex};"
               >
                 ${spot.order}
               </button>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span class="text-sm font-semibold ${t.softText} ${t.softBg} px-3 py-0.5 rounded-full border ${t.border}">
+                  <span class="text-sm font-semibold ${badgeClasses} px-3 py-0.5 rounded-full border">
                     ${spot.category}
                   </span>
                 </div>
@@ -1874,8 +1817,8 @@
                 <p class="text-sm text-stone-500 font-medium mt-1">${spot.chinese}</p>
 
                 <div class="mt-3.5 space-y-2.5 text-base text-stone-700 leading-relaxed">
-                  <div class="p-3 rounded-xl bg-sky-50/60 border border-sky-100">
-                    <span class="font-semibold text-sky-900">ฉากในซีรีส์:</span> ${spot.scene}
+                  <div class="p-3 rounded-xl ${isDining ? 'bg-amber-50/50 border border-amber-100' : 'bg-sky-50/60 border border-sky-100'}">
+                    <span class="font-semibold ${isDining ? 'text-amber-900' : 'text-sky-900'}">${isDining ? 'จุดเด่นร้าน:' : 'ฉากในซีรีส์:'}</span> ${spot.scene}
                   </div>
                   <div>
                     <span class="font-semibold text-stone-900">ตำแหน่ง / จุดถ่ายรูปไฮไลต์:</span> ${spot.locationDetail}
@@ -1891,21 +1834,15 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition shadow-sm"
-                    style="background-color: ${t.hex};"
+                    style="background-color: ${accentHex};"
                   >
-                    ${ICONS.nav} นำทาง Google Maps
+                    ${ICONS.map} ดูใน Google Maps
                   </a>
                   <button
                     onclick="focusPinOnMap('${spot.id}')"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200/80 transition"
                   >
                     ${ICONS.pin} ดูหมุด
-                  </button>
-                  <button
-                    onclick="copyText('${escapeJs(spot.chinese)}')"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition"
-                  >
-                    ${ICONS.copy} คัดลอกชื่อจีน
                   </button>
                 </div>
               </div>
@@ -1933,20 +1870,14 @@
 
             <div class="flex flex-wrap gap-2 pt-1">
               <a
-                href="${getGoogleMapsUrl('National Chung Cheng University Chiayi')}"
+                href="${getGoogleMapsUrl('國立中正大學 嘉義縣民雄鄉大學路一段168號')}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition shadow-sm"
                 style="background-color: ${t.hex};"
               >
-                ${ICONS.nav} นำทางไปประตูหน้า ม.จงเจิ้ง
+                ${ICONS.map} ดูประตูหน้า ม.จงเจิ้งใน Google Maps
               </a>
-              <button
-                onclick="copyText('國立中正大學')"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition"
-              >
-                ${ICONS.copy} คัดลอกชื่อ ม.ภาษาจีน
-              </button>
             </div>
           </div>
 
