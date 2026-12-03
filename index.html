@@ -239,6 +239,70 @@
     </div>
   </footer>
 
+  <!-- ==================== PHOTO REF LIGHTBOX MODAL ==================== -->
+  <div
+    id="photoLightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="รูปตัวอย่างมุมถ่ายรูป"
+    onclick="if (event.target === this) closeLightbox()"
+  >
+    <div class="relative w-full max-w-3xl flex flex-col items-center">
+      <!-- Top Bar -->
+      <div class="w-full flex items-center justify-between gap-3 text-white mb-3 px-1">
+        <div class="min-w-0">
+          <div id="lightboxTitle" class="text-sm sm:text-base font-bold truncate"></div>
+          <div id="lightboxCaption" class="text-xs sm:text-sm text-stone-300 truncate"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="lightboxCounter" class="text-xs sm:text-sm font-medium px-2.5 py-1 rounded-full bg-white/15 text-white"></span>
+          <button
+            type="button"
+            onclick="closeLightbox()"
+            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition text-lg font-bold"
+            aria-label="ปิดรูปภาพ"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Image Stage -->
+      <div id="lightboxStage" class="relative w-full flex items-center justify-center">
+        <button
+          id="lightboxPrev"
+          type="button"
+          onclick="stepLightbox(-1)"
+          class="absolute left-1 sm:left-2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center transition text-xl font-bold"
+          aria-label="รูปก่อนหน้า"
+        >
+          ‹
+        </button>
+
+        <img
+          id="lightboxImg"
+          src=""
+          alt="รูป Ref มุมถ่ายรูป"
+          class="max-h-[76vh] max-w-full object-contain rounded-2xl shadow-2xl bg-black select-none"
+        />
+
+        <button
+          id="lightboxNext"
+          type="button"
+          onclick="stepLightbox(1)"
+          class="absolute right-1 sm:right-2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center transition text-xl font-bold"
+          aria-label="รูปถัดไป"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- Thumbnail Dots / Strip -->
+      <div id="lightboxThumbs" class="mt-3 flex items-center justify-center gap-2 overflow-x-auto max-w-full py-1 px-1"></div>
+    </div>
+  </div>
+
   <!-- ==================== DATA & APPLICATION LOGIC ==================== -->
   <script>
     /**
@@ -266,6 +330,7 @@
       info: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
       ticket: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`,
       film: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`,
+      camera: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`,
       train: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>`
     };
 
@@ -496,9 +561,12 @@
                 'เดินต่อประมาณ 5-7 นาที ตามรอยฉากซีรีส์ "รักใสๆ หัวใจ 4 ดวง" ภาค 1',
                 'เดินเล่นช้อปปิ้งย่านซินอี้ (เปิดถึง 22:00 น.)'
               ],
-              lat: 25.0354,
-              lng: 121.5662,
-              mapQuery: 'ATT 4 FUN 信義店 台北市信義區松壽路12號'
+              lat: 25.035348765672126,
+              lng: 121.56699092530638,
+              mapQuery: '',
+              refPhotos: [
+                { src: 'F4/videoframe_3431934.png', caption: 'ฉากซีรีส์ "รักใสๆ หัวใจ 4 ดวง" ภาค 1 ด้านหน้า ATT 4 FUN (ย่านซินอี้)' }
+              ]
             },
             {
               id: 'd1_7',
@@ -1077,7 +1145,10 @@
           hours: 'บรรยากาศร่มรื่น เหมาะเริ่มต้นถ่ายรูปหรือแวะจิบกาแฟที่จุด 9 ริมทะเลสาบ',
           lat: 23.5609,
           lng: 120.4707,
-          mapQuery: '中正大學寧靜湖 嘉義縣民雄鄉'
+          mapQuery: '中正大學寧靜湖 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/33553643_10156107794321328_1502842991407005696_n.jpg', caption: 'ริมทะเลสาบหนิงจิ้ง · ฉากซานไช่กับชิงเหอนั่งกินข้าวหน้าสะพานโค้ง' }
+          ]
         },
         {
           id: 'f4_2',
@@ -1085,12 +1156,18 @@
           category: 'จุดที่ 2 · ตามรอย F4',
           name: 'บันไดใหญ่ / อาคารกิจกรรมนักศึกษา (Activity Center)',
           chinese: '國立中正大學活動中心',
-          scene: 'ฉากเปิดตัวแก๊ง F4 เดินเรียงแถวสุดเท่, ฉากสะพานริมน้ำที่ซานไช่เจอชิงเหอ และมุมบันไดชั้น 2 ของซานไช่กับเต้าหมิงซื่อ',
-          locationDetail: 'อยู่ติดกับทะเลสาบหนิงจิ้ง เดินต่อแค่ ~180 ม. (2 นาที) บันไดใหญ่ (Grand Staircase) อยู่ด้านหน้าโถงทางขึ้นตัวอาคาร ส่วนมุมบันไดชั้น 2 ให้ขึ้นบันไดใหญ่แล้วเดินตามระเบียงอาคารไปสุดทาง',
+          scene: 'ฉากเปิดตัวแก๊ง F4 เดินเรียงแถวสุดเท่, มุมชานพักบันไดชั้น 2 ของซานไช่กับเต้าหมิงซื่อ และโซนโรงอาหาร/คาเฟ่กลางแจ้งที่แก๊ง F4 มานั่งรวมตัว',
+          locationDetail: 'อยู่ติดกับทะเลสาบหนิงจิ้ง เดินต่อแค่ ~180 ม. (2 นาที) บันไดใหญ่ (Grand Staircase) อยู่ด้านหน้าโถงทางขึ้นตัวอาคาร ส่วนมุมบันไดชั้น 2 ให้ขึ้นบันไดใหญ่แล้วเดินตามระเบียงอาคารไปสุดทาง ด้านล่างติดบันไดมีโซน Snack Street และลานคาเฟ่กลางแจ้ง',
           hours: 'ถ่ายได้ทั้งมุมช้อนจากด้านล่างและมุมกว้างจากด้านบน',
           lat: 23.5607,
           lng: 120.4725,
-          mapQuery: '國立中正大學活動中心 嘉義縣民雄鄉'
+          mapQuery: '國立中正大學活動中心 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/471501113_10161732393746328_4191264977899351744_n.jpg', caption: 'บันไดใหญ่ Grand Staircase · ฉากแก๊ง F4 เดินขึ้น-ลงบันได (ติด Snack Street)' },
+            { src: 'F4/471740549_10161732395011328_839561574728467583_n.jpg', caption: 'มุมชานพักบันไดชั้น 2 · ฉากซานไช่ซบไหล่เต้าหมิงซื่อ' },
+            { src: 'F4/471819332_10161732391151328_3717322943977655385_n.jpg', caption: 'โรงอาหารกระจกกรอบแดง · ฉากแก๊ง F4 นั่งกินข้าวในโรงเรียน' },
+            { src: 'F4/33401810_10156107794911328_8656734145340243968_n.jpg', caption: 'ลานคาเฟ่กลางแจ้งเก้าอี้สีขาว · ฉากแก๊ง F4 นั่งคุยกัน' }
+          ]
         },
         {
           id: 'f4_3',
@@ -1098,12 +1175,17 @@
           category: 'จุดที่ 3 · ตามรอย F4',
           name: 'ตู้ล็อกเกอร์ #150 ชั้นใต้ดินหอสมุด (CCU Library)',
           chinese: '國立中正大學圖書館',
-          scene: 'ตู้ล็อกเกอร์หมายเลข 150 ของซานไช่ จุดเริ่มต้นเรื่องราวใบแดง (Red Card) จาก F4 และโซนโรงอาหารชั้นใต้ดินที่ F4 มานั่งรวมตัว',
-          locationDetail: 'เดินขึ้นทิศเหนือจาก Activity Center ประมาณ ~330 ม. (4–5 นาที) อาคารอิฐแดงหลังคาเฉียงใจกลางมหาวิทยาลัย เดินลงไปที่ชั้นใต้ดิน (Basement) โซนตู้ล็อกเกอร์ฝากของ',
+          scene: 'ป้ายหน้าอาคารหอสมุด (圖書資訊大樓) และตู้ล็อกเกอร์หมายเลข 150 ของซานไช่ จุดเริ่มต้นเรื่องราวใบแดง (Red Card) จาก F4',
+          locationDetail: 'เดินขึ้นทิศเหนือจาก Activity Center ประมาณ ~330 ม. (4–5 นาที) แวะถ่ายด้านหน้าอาคารอิฐแดงใต้ป้าย 圖書資訊大樓 แล้วเดินลงไปชั้นใต้ดิน (Basement) โซนตู้ล็อกเกอร์ฝากของสีส้มแดง',
           hours: 'เปิด 08:10–21:30 น. มีนักศึกษาอ่านหนังสืออยู่ โปรดเดินและถ่ายรูปอย่างเงียบสงบ',
           lat: 23.5633,
           lng: 120.4741,
-          mapQuery: '國立中正大學圖書館 嘉義縣民雄鄉'
+          mapQuery: '國立中正大學圖書館 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/33200362_10156107794296328_5921730612271513600_n.jpg', caption: 'ด้านหน้าอาคารหอสมุด (圖書資訊大樓) · ฉาก F4 และซานไช่ยืนเรียงหน้าตึก' },
+            { src: 'F4/33246695_10156107795656328_3453026931434323968_n.jpg', caption: 'ชั้นใต้ดินหอสมุด · มุมกว้างหน้าตู้ล็อกเกอร์สีส้มแดง #150' },
+            { src: 'F4/33503906_10156107793796328_4279749015689494528_n.jpg', caption: 'มุมโคลสอัปตู้ล็อกเกอร์ #150 · ฉากซานไช่เปิดตู้เจอใบแดง' }
+          ]
         },
         {
           id: 'f4_4',
@@ -1112,11 +1194,14 @@
           name: 'โรงยิม (Gymnasium)',
           chinese: '國立中正大學體育館',
           scene: 'ฉากประตูทางเข้าและด้านหน้าโรงเรียนคุณหนูอิงเต๋อ',
-          locationDetail: 'เดินตรงขึ้นทิศเหนือจากหอสมุดไปจุดเหนือสุดของเส้นทาง (~290 ม. / 4 นาที) จุดถ่ายรูปคือด้านหน้าอาคารผนังอิฐสีแดง คานรูปตัว L และเสากลมใหญ่',
+          locationDetail: 'เดินตรงขึ้นทิศเหนือจากหอสมุดไปจุดเหนือสุดของเส้นทาง (~290 ม. / 4 นาที) จุดถ่ายรูปคือด้านหน้าอาคารผนังอิฐสีแดง คานเหล็กรูปตัว L สีแดง และเสากลมสีขาวใหญ่พร้อมบันไดกว้าง',
           hours: 'เปิด 08:00–21:00 น. ด้านนอกเดินเข้าไปถ่ายรูปได้ตลอด',
           lat: 23.5657,
           lng: 120.4731,
-          mapQuery: '國立中正大學體育館 嘉義縣民雄鄉'
+          mapQuery: '國立中正大學體育館 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/471676372_10161732388981328_1936017332646029155_n.jpg', caption: 'ด้านหน้าโรงยิม · คานโครงเหล็กสีแดง เสากลมขาว และบันไดกว้างหน้า รร.อิงเต๋อ' }
+          ]
         },
         {
           id: 'f4_5',
@@ -1124,12 +1209,17 @@
           category: 'จุดที่ 5 · ตามรอย F4',
           name: 'ถนนที่มีต้นไม้สองข้างทาง (ถนนซิวเต๋อ / ถนนวงแหวนรอบนอก)',
           chinese: '修德路 (中正外環道)',
-          scene: 'ฉากซานไช่ขี่มอเตอร์ไซค์มาเรียนที่อิงเต๋อทุกวัน',
+          scene: 'ฉากซานไช่ขี่มอเตอร์ไซค์และเดินอ่านหนังสือมาเรียนที่อิงเต๋อทุกวัน',
           locationDetail: 'เดินวนขวาจากโรงยิมตามถนนโค้งรอบนอกฝั่งตะวันออก (~295 ม.) ที่มีต้นไม้ใหญ่เรียงรายตลอดสองข้างทาง แวะเก็บภาพริมทางเท้าก่อนเดินลงสู่โซนอาคารเรียน',
           hours: 'ระวังรถที่สัญจรผ่านไปมาขณะถ่ายรูป',
           lat: 23.5650,
           lng: 120.4759,
-          mapQuery: ''
+          mapQuery: '',
+          refPhotos: [
+            { src: 'F4/33404561_10156107794481328_2664028614386778112_n.jpg', caption: 'ถนนอุโมงค์ต้นไม้ · ฉากซานไช่ขี่มอเตอร์ไซค์มาเรียน' },
+            { src: 'F4/33303020_10156107795596328_911040645987041280_n.jpg', caption: 'มุมกว้างถนนต้นไม้สองข้างทาง · ฉากรถจอดในอุโมงค์ต้นไม้' },
+            { src: 'F4/471950621_10161732391586328_8032767519555020042_n.jpg', caption: 'ทางเดินริมถนนต้นไม้ · ฉากซานไช่เดินถือหนังสือไปเรียน' }
+          ]
         },
         {
           id: 'f4_6',
@@ -1137,12 +1227,15 @@
           category: 'จุดที่ 6 · ตามรอย F4',
           name: 'อาคารเรียนรวม (Common Classroom Building)',
           chinese: '共同教室大樓',
-          scene: 'ฉากโถงทางเดินประโยคคลาสสิกที่ฮัวเจ๋อเล่ยสอนซานไช่ว่า "เมื่อไหร่ที่อยากร้องไห้ ให้ลองทำท่าหกสูง น้ำตาจะได้ไม่ไหล"',
-          locationDetail: 'เดินลงทิศใต้จากถนนซิวเต๋อเข้าสู่โซนกลุ่มอาคารเรียน (~245 ม. / 3 นาที) จุดถ่ายรูปคือโถงทางเดินยาวของตัวอาคาร',
-          hours: 'วันธรรมดามีการเรียนการสอนปกติ ถ่ายรูปเฉพาะบริเวณโถงทางเดินด้านนอกโดยไม่รบกวนนักศึกษา',
+          scene: 'ฉากโถงทางเดินประโยคคลาสสิกที่ฮัวเจ๋อเล่ยสอนซานไช่ทำท่าหกสูง และลานอิฐแดงกลางกลุ่มอาคารเรียนที่แก๊ง F4 ถ่ายรูปรวมกัน',
+          locationDetail: 'เดินลงทิศใต้จากถนนซิวเต๋อเข้าสู่โซนกลุ่มอาคารเรียน (~245 ม. / 3 นาที) จุดถ่ายรูปคือโถงทางเดินยาวและลานสี่เหลี่ยมพื้นหินกรวดกลางกลุ่มอาคารอิฐแดง',
+          hours: 'วันธรรมดามีการเรียนการสอนปกติ ถ่ายรูปเฉพาะบริเวณโถงทางเดินและลานด้านนอกโดยไม่รบกวนนักศึกษา',
           lat: 23.5628,
           lng: 120.4763,
-          mapQuery: '國立中正大學共同教室大樓 嘉義縣民雄鄉'
+          mapQuery: '國立中正大學共同教室大樓 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/33326929_10156107795031328_8852831210930438144_n.jpg', caption: 'ลานอิฐแดงกลางกลุ่มอาคารเรียน · ฉาก F4 ถ่ายรูปรวมกันกลางลาน' }
+          ]
         },
         {
           id: 'f4_7',
@@ -1151,11 +1244,14 @@
           name: 'ลานน้ำพุโรมัน (University Square / Roman Fountain)',
           chinese: '中正大學羅馬噴水池',
           scene: 'ฉากพิธีจบการศึกษาของแก๊ง F4 ช่วงเปิดเรื่องภาค 2',
-          locationDetail: 'เดินต่อจากอาคารเรียนรวมไปทางซ้ายแค่ ~110 ม. (1–2 นาที) เป็นลานวงกลมใหญ่กลางถนนสายหลักล้อมรอบด้วยเสาไฟสไตล์ญี่ปุ่น 12 ต้น',
+          locationDetail: 'เดินต่อจากอาคารเรียนรวมไปทางซ้ายแค่ ~110 ม. (1–2 นาที) เป็นลานวงกลมใหญ่กลางถนนสายหลักล้อมรอบด้วยเสาไฟสไตล์ญี่ปุ่น 12 ต้นและขั้นบันไดอิฐแดง',
           hours: 'น้ำพุเปิดพุ่งทุกๆ ครึ่งชั่วโมง (ตรงเวลาและครึ่งชั่วโมง) ช่วงบ่ายมีแดดมักเห็นรุ้งกินน้ำตรงละอองน้ำพุ',
           lat: 23.5626,
           lng: 120.4752,
-          mapQuery: '中正大學噴水池 嘉義縣民雄鄉'
+          mapQuery: '中正大學噴水池 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/471580517_10161732388516328_2108927513860046718_n.jpg', caption: 'ลานน้ำพุโรมัน · ฉากพิธีจบการศึกษาภาค 2 หน้าขั้นบันไดอิฐแดงและเสาไฟ' }
+          ]
         },
         {
           id: 'f4_8',
@@ -1163,12 +1259,19 @@
           category: 'จุดที่ 8 · ตามรอย F4',
           name: 'ตึกอธิการบดี (Administration Building)',
           chinese: '國立中正大學行政大樓 (ฝั่งตะวันตก 西棟 / ฝั่งตะวันออก 東棟)',
-          scene: 'ฉากระเบียงชั้น 3 ที่ซานไช่หลบมาระบายอารมณ์และเจอกับฮัวเจ๋อเล่ยบ่อยครั้ง',
-          locationDetail: 'เดินลงมาจากลานน้ำพุโรมันแค่ ~100 ม. (1 นาที) อาคารลักษณะเหมือนขั้นบันไดพีระมิดจีน ระเบียงชั้น 3 มองเห็นลานน้ำพุ จากจุดนี้เดินตรงลงใต้กลับออกหน้า ม. ไปจุด 10 ได้สะดวกมาก',
+          scene: 'ฉากระเบียงชั้น 3 ที่ซานไช่มาระบายอารมณ์และเจอฮัวเจ๋อเล่ย รวมถึงบันไดทางเข้าหน้าตึกฉากเต้าหมิงซื่อกับฮัวเจ๋อเล่ยดึงแขนซานไช่',
+          locationDetail: 'เดินลงมาจากลานน้ำพุโรมันแค่ ~100 ม. (1 นาที) เก็บภาพทั้งบันไดทางเข้าหน้าตึกใต้ป้าย 歡迎蒞臨 中正大學 และระเบียงชั้น 3 (ฝั่งหนึ่งมองเห็นลานน้ำพุ อีกฝั่งมองเห็นตึกคณะอักษรศาสตร์) จากจุดนี้เดินตรงลงใต้กลับออกหน้า ม. ไปจุด 10 ได้สะดวกมาก',
           hours: 'เป็นอาคารทำงานเจ้าหน้าที่ บางชั้นอาจจำกัดบุคคลภายนอก แนะนำเก็บภาพจากลานด้านหน้าหรือพื้นที่ส่วนกลาง',
           lat: 23.5618,
           lng: 120.4754,
-          mapQuery: '國立中正大學行政大樓 嘉義縣民雄鄉'
+          mapQuery: '國立中正大學行政大樓 嘉義縣民雄鄉',
+          refPhotos: [
+            { src: 'F4/472053868_10161732391966328_7733298184904668487_n.jpg', caption: 'บันไดทางเข้าหน้าตึกอธิการบดี · ฉากเต้าหมิงซื่อกับฮัวเจ๋อเล่ยดึงแขนซานไช่' },
+            { src: 'F4/33173056_10156107794871328_462034804834041856_n.jpg', caption: 'ระเบียงชั้น 3 ฝั่งมองเห็นตึกคณะอักษรศาสตร์ · ฉากซานไช่ยืนเหม่อ' },
+            { src: 'F4/471769971_10161732396351328_5377783862661327991_n.jpg', caption: 'ระเบียงชั้น 3 · ฉากซานไช่ตะโกนระบายอารมณ์' },
+            { src: 'F4/33197455_10156107793946328_7403321590101835776_n.jpg', caption: 'ระเบียงชั้น 3 มองเห็นลานน้ำพุ · ฉากฮัวเจ๋อเล่ยเสื้อลายสกอตนั่งขอบระเบียง' },
+            { src: 'F4/33466802_10156107794471328_2487052584284585984_n.jpg', caption: 'ระเบียงชั้น 3 มองเห็นลานน้ำพุ · ฉากฮัวเจ๋อเล่ยเสื้อเชิ้ตขาวนั่งขอบระเบียง' }
+          ]
         },
         {
           id: 'f4_9',
@@ -1631,6 +1734,38 @@
               </div>
             ` : ''}
 
+            ${item.refPhotos && item.refPhotos.length > 0 ? `
+              <div class="mt-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-800">
+                    <span class="${t.softText}">${ICONS.camera}</span>
+                    รูป Ref มุมถ่ายรูป (${item.refPhotos.length} รูป)
+                  </span>
+                  <span class="text-xs text-stone-500">แตะรูปเพื่อขยายเต็มจอ</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  ${item.refPhotos.map((photo, pIdx) => `
+                    <button
+                      type="button"
+                      onclick="openLightbox('${item.id}', ${pIdx})"
+                      class="group relative overflow-hidden rounded-xl border border-stone-200 hover:border-orange-400 bg-stone-100 aspect-[4/3] shadow-sm transition focus:outline-none focus:ring-2 focus:ring-orange-400"
+                      title="${photo.caption}"
+                    >
+                      <img
+                        src="${photo.src}"
+                        alt="${photo.caption}"
+                        loading="lazy"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      />
+                      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 py-1.5 text-left">
+                        <span class="block text-[11px] leading-tight text-white font-medium line-clamp-2">${photo.caption}</span>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
             <!-- Action Bar -->
             <div class="mt-4 pt-4 border-t border-stone-100 flex flex-wrap items-center gap-2">
               <a
@@ -1828,6 +1963,38 @@
                   </div>
                 </div>
 
+                ${spot.refPhotos && spot.refPhotos.length > 0 ? `
+                  <div class="mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-800">
+                        <span class="text-sky-600">${ICONS.camera}</span>
+                        รูป Ref มุมถ่ายรูป (${spot.refPhotos.length} รูป)
+                      </span>
+                      <span class="text-xs text-stone-500">แตะรูปเพื่อขยายเต็มจอ</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      ${spot.refPhotos.map((photo, pIdx) => `
+                        <button
+                          type="button"
+                          onclick="openLightbox('${spot.id}', ${pIdx})"
+                          class="group relative overflow-hidden rounded-xl border border-stone-200 hover:border-sky-400 bg-stone-100 aspect-square shadow-sm transition focus:outline-none focus:ring-2 focus:ring-sky-400"
+                          title="${photo.caption}"
+                        >
+                          <img
+                            src="${photo.src}"
+                            alt="${photo.caption}"
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                          />
+                          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 py-1.5 text-left">
+                            <span class="block text-[11px] leading-tight text-white font-medium line-clamp-2">${photo.caption}</span>
+                          </div>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
                 <div class="mt-4 flex flex-wrap gap-2">
                   <a
                     href="${navUrl}"
@@ -1888,8 +2055,120 @@
       `;
     }
 
+    // ==================== PHOTO REF LIGHTBOX ====================
+    let lightboxPhotos = [];
+    let lightboxTitleText = '';
+    let lightboxIndex = 0;
+    let touchStartX = null;
+
+    function openLightbox(spotId, photoIndex = 0) {
+      let target = TRIP_DATA.f4Spots.find(s => s.id === spotId);
+      let titleText = '';
+
+      if (target) {
+        titleText = `จุดที่ ${target.order} · ${target.name}`;
+      } else {
+        for (const day of TRIP_DATA.days) {
+          const found = day.items.find(i => i.id === spotId);
+          if (found) {
+            target = found;
+            titleText = `${day.label} · ${found.title}`;
+            break;
+          }
+        }
+      }
+
+      if (!target || !target.refPhotos || target.refPhotos.length === 0) return;
+
+      lightboxPhotos = target.refPhotos;
+      lightboxTitleText = titleText;
+      lightboxIndex = Math.max(0, Math.min(photoIndex, lightboxPhotos.length - 1));
+
+      renderLightbox();
+
+      const modal = document.getElementById('photoLightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('photoLightbox');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      if (lightboxPhotos.length <= 1) return;
+      lightboxIndex = (lightboxIndex + delta + lightboxPhotos.length) % lightboxPhotos.length;
+      renderLightbox();
+    }
+
+    function jumpLightbox(index) {
+      if (index < 0 || index >= lightboxPhotos.length) return;
+      lightboxIndex = index;
+      renderLightbox();
+    }
+
+    function renderLightbox() {
+      const current = lightboxPhotos[lightboxIndex];
+      if (!current) return;
+
+      document.getElementById('lightboxTitle').textContent = lightboxTitleText;
+      document.getElementById('lightboxCaption').textContent = current.caption;
+      document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
+
+      const img = document.getElementById('lightboxImg');
+      img.src = current.src;
+      img.alt = current.caption;
+
+      const hasMultiple = lightboxPhotos.length > 1;
+      document.getElementById('lightboxPrev').classList.toggle('hidden', !hasMultiple);
+      document.getElementById('lightboxNext').classList.toggle('hidden', !hasMultiple);
+
+      const thumbsEl = document.getElementById('lightboxThumbs');
+      if (hasMultiple) {
+        thumbsEl.innerHTML = lightboxPhotos.map((p, idx) => `
+          <button
+            type="button"
+            onclick="jumpLightbox(${idx})"
+            class="shrink-0 w-14 h-14 rounded-lg overflow-hidden border-2 transition ${
+              idx === lightboxIndex ? 'border-sky-400 scale-105 opacity-100' : 'border-white/20 opacity-60 hover:opacity-90'
+            }"
+            aria-label="ดูรูปที่ ${idx + 1}"
+          >
+            <img src="${p.src}" alt="" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      } else {
+        thumbsEl.innerHTML = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('photoLightbox');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
     // ==================== BOOTSTRAP ====================
     document.addEventListener('DOMContentLoaded', () => {
+      const stage = document.getElementById('lightboxStage');
+      if (stage) {
+        stage.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+          if (touchStartX === null || e.changedTouches.length === 0) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
       initMap();
       renderNavTabs();
       renderMainContent();
