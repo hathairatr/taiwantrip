@@ -1,0 +1,17 @@
+{
+  "name": "Taiwan Travel Guide · 5 Days 4 Nights",
+  "short_name": "Taiwan Trip",
+  "description": "แผนเที่ยวไต้หวัน 5 วัน 4 คืน · ไทเป · มหาวิทยาลัยจงเจิ้ง (ตามรอย F4) · ทะเลสาบสุริยันจันทรา · ตั้นสุ่ย",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "300x300",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

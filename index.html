@@ -3,12 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taiwan Travel Guide · 5 Days 4 Nights</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧋</text></svg>"
-  />
+  <title>Taiwan Travel Plan · 5 Days 4 Nights</title>
+  <meta name="description" content="แผนเที่ยวไต้หวัน 5 วัน 4 คืน · ไทเป · มหาวิทยาลัยจงเจิ้ง (ตามรอย F4) · ทะเลสาบสุริยันจันทรา · ตั้นสุ่ย" />
+
+  <!-- Favicon & Add to Home Screen (iOS / Android) -->
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="icon.jpg" />
+  <link rel="apple-touch-icon" sizes="300x300" href="icon.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Taiwan Trip" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Social Share Preview (Open Graph / LINE / Facebook / X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taiwan Travel Plan · 5 Days 4 Nights" />
+  <meta property="og:description" content="แผนเที่ยวไต้หวัน 5 วัน 4 คืน · ไทเป · มหาวิทยาลัยจงเจิ้ง (ตามรอย F4) · ทะเลสาบสุริยันจันทรา · ตั้นสุ่ย" />
+  <meta property="og:image" content="icon.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="300" />
+  <meta property="og:image:height" content="300" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Taiwan Travel Plan · 5 Days 4 Nights" />
+  <meta name="twitter:description" content="แผนเที่ยวไต้หวัน 5 วัน 4 คืน · ไทเป · มหาวิทยาลัยจงเจิ้ง (ตามรอย F4) · ทะเลสาบสุริยันจันทรา · ตั้นสุ่ย" />
+  <meta name="twitter:image" content="icon.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -129,16 +149,17 @@
   <header class="bg-gradient-to-b from-white to-stone-50/40 border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-7 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="flex items-start sm:items-center gap-3.5 sm:gap-4">
-        <div
-          class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-50 border border-amber-200/70 shadow-sm flex items-center justify-center text-2xl sm:text-3xl select-none"
-          aria-hidden="true"
-        >
-          🧋
+        <div class="shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-amber-50 border border-amber-200/80 shadow-sm select-none">
+          <img
+            src="icon.jpg"
+            alt="Taiwan Travel Plan"
+            class="w-full h-full object-cover"
+          />
         </div>
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-stone-900">
-              Taiwan Travel Guide
+              Taiwan Travel Plan
             </h1>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs sm:text-sm font-semibold">
               5 Days 4 Nights
@@ -384,6 +405,7 @@
       map: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`,
       pin: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
       hotel: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>`,
+      plane: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
       clock: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
       info: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
       ticket: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`,
@@ -998,7 +1020,7 @@
               to: 'HSR Taipei Station',
               mode: 'THSR',
               duration: '50-60 นาที',
-              fare: 'ใช้ตั๋ว Klook ที่รับมาแล้ว (ลด 15% NT$595)',
+              fare: 'รับตั๋ว Klook ที่สถานี THSR ไทจง (ลด 15% ~NT$595)',
               steps: [
                 '1. หากถึงสถานี THSR Taichung เร็วหรือช้ากว่ากำหนด สามารถกดเปลี่ยนรอบออนไลน์ผ่านเว็บ THSR Pass ได้เอง (ก่อนรถออกอย่างน้อย 30 นาที)',
                 '2. นำพาสปอร์ต + ใบยืนยัน Klook ไปรับตั๋วกระดาษเที่ยวขากลับ (ไทจง–ไทเป) ที่เคาน์เตอร์สถานี THSR Taichung',
@@ -1566,12 +1588,31 @@
     }
 
     // ==================== TAB & VIEW RENDERING ====================
-    function switchTab(tabId) {
-      activeTab = tabId;
+    function getValidTabIds() {
+      return ['overview', ...TRIP_DATA.days.map(d => d.id), 'f4'];
+    }
+
+    function getTabFromHash() {
+      const hash = window.location.hash.replace(/^#/, '');
+      return getValidTabIds().includes(hash) ? hash : 'overview';
+    }
+
+    function switchTab(tabId, options = {}) {
+      const { updateHash = true, scrollTop = true } = options;
+      activeTab = getValidTabIds().includes(tabId) ? tabId : 'overview';
+      if (updateHash) {
+        try {
+          history.replaceState(null, '', `#${activeTab}`);
+        } catch (e) {
+          window.location.hash = activeTab;
+        }
+      }
       renderNavTabs();
       renderMainContent();
-      updateMapForTab(tabId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateMapForTab(activeTab);
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function renderNavTabs() {
@@ -1901,8 +1942,8 @@
 
             <div class="mt-4 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2.5 text-sm sm:text-base">
               <span class="inline-flex items-center gap-2 font-medium text-stone-700">
-                <span class="text-stone-400 shrink-0">${ICONS.hotel}</span>
-                ที่พัก: ${day.hotel}
+                <span class="text-stone-400 shrink-0">${day.id === 'day5' ? ICONS.plane : ICONS.hotel}</span>
+                ${day.id === 'day5' ? 'ขากลับ:' : 'ที่พัก:'} ${day.hotel}
               </span>
               <a
                 href="${getGoogleMapsUrl(day.hotelMapQuery)}"
@@ -1911,7 +1952,7 @@
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition shadow-sm"
                 style="background-color: ${t.hex};"
               >
-                ${ICONS.map} ดูที่พักใน Google Maps
+                ${ICONS.map} ${day.id === 'day5' ? 'ดูสนามบิน TPE ใน Google Maps' : 'ดูที่พักใน Google Maps'}
               </a>
             </div>
           </div>
@@ -2118,6 +2159,7 @@
     let lightboxTitleText = '';
     let lightboxIndex = 0;
     let lightboxCleanMode = false;
+    let lightboxHistoryPushed = false;
 
     const lbZoom = {
       scale: 1,
@@ -2246,17 +2288,38 @@
       renderLightbox();
 
       const modal = document.getElementById('photoLightbox');
+      const wasHidden = modal.classList.contains('hidden');
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+
+      if (wasHidden && !lightboxHistoryPushed) {
+        try {
+          history.pushState({ lightbox: true }, '', window.location.href);
+          lightboxHistoryPushed = true;
+        } catch (e) {
+          lightboxHistoryPushed = false;
+        }
+      }
     }
 
-    function closeLightbox() {
+    function closeLightbox(fromPopState = false) {
       const modal = document.getElementById('photoLightbox');
-      if (!modal) return;
+      if (!modal || modal.classList.contains('hidden')) return;
       modal.classList.add('hidden');
       document.body.style.overflow = '';
       setLightboxCleanMode(false);
       resetLightboxZoom(false);
+
+      if (!fromPopState && lightboxHistoryPushed) {
+        lightboxHistoryPushed = false;
+        try {
+          history.back();
+        } catch (e) {
+          // Ignore history error
+        }
+      } else if (fromPopState) {
+        lightboxHistoryPushed = false;
+      }
     }
 
     function stepLightbox(delta) {
@@ -2488,8 +2551,28 @@
       else if (e.key === '0') resetLightboxZoom(true);
     });
 
+    window.addEventListener('popstate', () => {
+      const modal = document.getElementById('photoLightbox');
+      if (modal && !modal.classList.contains('hidden')) {
+        closeLightbox(true);
+        return;
+      }
+      const nextTab = getTabFromHash();
+      if (nextTab !== activeTab) {
+        switchTab(nextTab, { updateHash: false, scrollTop: false });
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const nextTab = getTabFromHash();
+      if (nextTab !== activeTab) {
+        switchTab(nextTab, { updateHash: false, scrollTop: true });
+      }
+    });
+
     // ==================== BOOTSTRAP ====================
     document.addEventListener('DOMContentLoaded', () => {
+      activeTab = getTabFromHash();
       setupLightboxGestures();
       initMap();
       renderNavTabs();
